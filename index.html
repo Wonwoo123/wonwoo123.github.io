@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./theme.js"></script>
     <title>Wonwoo Kang - Home</title>
     <link rel="icon" type="image/png" href="./Images/favicon.png">
 
@@ -13,7 +14,9 @@
 </head>
 <body>
 
-    <h1>Wonwoo Kang</h1>
+    <header class="site-header">
+        <h1>Wonwoo Kang</h1>
+    </header>
 
     <div id="wrapper">
         <nav id="nav">
@@ -27,21 +30,51 @@
         </nav>
 
         <main id="main" class="home">
-            <section>
+            <section class="intro">
                 <h2>About Me</h2>
-                <p>
-                    Welcome! I am a postdoc researcher in mathematics. I'm currently working at ICMS-Sofia.
-                    My research interests include <b>cluster algebras</b>,
-                    <b>topological data analysis (TDA)</b>, and <b>quantitative finance</b>.
-                </p>
-                <p>
-                    I am a postdoctoral researcher in <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer">International Center for Mathematical Sciences – Sofia (ICMS-Sofia)</a>.
-                    I did my Ph.D at <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois, Urbana Champaign</a>. My advisor was Professor <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat Kedem</a>.
-                </p>
+                <div class="bio">
+                    <p class="lead">
+                        I’m a postdoctoral researcher in mathematics at the
+                        <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer">International Center for Mathematical Sciences – Sofia (ICMS-Sofia)</a>.
+                    </p>
+                    <p>
+                        I study <strong>cluster algebras</strong>, <strong>topological data analysis (TDA)</strong>,
+                        and <strong>quantitative finance</strong>.
+                    </p>
+                    <p>
+                        I earned my Ph.D. at the <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois Urbana-Champaign</a>,
+                        where my advisor was Professor <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat Kedem</a>.
+                    </p>
+                </div>
+                <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
+                    <!-- Geodesic arcs in the Poincaré disk, repeated in three sectors. -->
+                    <defs>
+                        <g id="edge">
+                            <path d="M0 -100 A26.795 26.795 0 0 0 50 -86.603" />
+                            <path class="fine-arcs" d="M0 -100 A13.165 13.165 0 0 0 25.882 -96.593 A13.165 13.165 0 0 0 50 -86.603" stroke-width=".75" />
+                        </g>
+                        <g id="sector">
+                            <use href="#edge" />
+                            <use href="#edge" transform="rotate(30)" />
+                            <use href="#edge" transform="rotate(60)" />
+                            <use href="#edge" transform="rotate(90)" />
+                            <path class="inner-arc" d="M0 -100 A57.735 57.735 0 0 0 86.603 -50 A57.735 57.735 0 0 0 86.603 50" />
+                            <circle cx="86.603" cy="-50" r="2.6" />
+                        </g>
+                    </defs>
+                    <circle class="disk" r="100" />
+                    <use href="#sector" />
+                    <use href="#sector" transform="rotate(120)" />
+                    <use href="#sector" transform="rotate(240)" />
+                    <path class="triangle" d="M0 -100 A173.205 173.205 0 0 0 86.603 50 A173.205 173.205 0 0 0 -86.603 50 A173.205 173.205 0 0 0 0 -100Z" />
+                    <circle class="vertex" cy="-100" r="4" />
+                    <circle class="vertex" cx="86.603" cy="50" r="4" />
+                    <circle class="vertex" cx="-86.603" cy="50" r="4" />
+                </svg>
             </section>
 
             <section>
-                <h2>Contact Information</h2>
+                <h2>Contact</h2>
                 <dl>
                     <dt>Email</dt>
                     <dd>wonk at math dot bas dot bg</dd>
