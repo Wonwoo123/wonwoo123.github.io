@@ -1,31 +1,105 @@
+:root {
+    color-scheme: light;
+    --page: #fdfdfd;
+    --text: #283442;
+    --heading: #202c3b;
+    --muted: #526175;
+    --link: #075eae;
+    --secondary-link: #315d82;
+    --rule: #cbd6e1;
+    --line: #dfe5eb;
+    --panel: #f0f4f8;
+    --accent-bg: #e2effd;
+    --gold: #785407;
+    --gold-bg: #fff3cc;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #111820;
+    --text: #d5dfeb;
+    --heading: #f2f6fc;
+    --muted: #adbcd0;
+    --link: #83c2ff;
+    --secondary-link: #a4cbee;
+    --rule: #405165;
+    --line: #2e3c4d;
+    --panel: #1c2735;
+    --accent-bg: #223f5f;
+    --gold: #ffdc88;
+    --gold-bg: #483a21;
+}
+
 /* --- Global Styles --- */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     line-height: 1.6;
-    color: #333;
+    color: var(--text);
     max-width: 1000px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #fdfdfd;
+    background-color: var(--page);
 }
 
-/* This locks the header size regardless of which page you are on */
+/* --- Header and theme --- */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0 30px;
+}
+
 h1 {
-    /* Explicitly use Inter to ensure width consistency */
-    font-family: 'Inter', sans-serif !important;
-    
-    /* Lock the size and weight */
-    font-size: 2.2rem !important; 
-    font-weight: 700 !important;
-    
-    /* Standardize spacing so the 'Teaching' content doesn't sit higher/lower */
-    margin-top: 10px !important;
-    margin-bottom: 30px !important;
-    
-    /* Reset any inherited alignment */
-    text-align: left !important;
-    color: #333 !important;
-    line-height: 1.2 !important;
+    margin: 0;
+    font-size: clamp(1.45rem, 7.4vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--heading);
+}
+
+.theme-picker {
+    display: flex;
+    flex-shrink: 0;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    margin: 0;
+}
+
+.theme-picker label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(32px, 9.5vw, 38px);
+    height: 36px;
+    color: var(--muted);
+}
+
+.theme-picker input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.theme-picker svg {
+    position: relative;
+    pointer-events: none;
+}
+
+.theme-picker input:checked {
+    background: var(--accent-bg);
+    box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.theme-picker input:is(:checked, :hover) + svg {
+    color: var(--link);
 }
 
 h3 {
@@ -58,7 +132,7 @@ h3 {
 
 #nav a {
     text-decoration: none;
-    color: #0066cc;
+    color: var(--link);
     font-weight: 400;
 }
 
@@ -68,8 +142,8 @@ h3 {
 
 #nav li.current a {
     font-weight: 700;
-    color: #000;
-    border-left: 3px solid #333;
+    color: var(--heading);
+    border-left: 3px solid var(--text);
     padding-left: 10px;
 }
 
@@ -84,8 +158,8 @@ h3 {
 main h2 {
     margin: 0;
     padding-bottom: 10px;
-    border-bottom: 2px solid #cbd6e1;
-    color: #242f3d;
+    border-bottom: 2px solid var(--rule);
+    color: var(--heading);
     font-size: 1.4rem;
     line-height: 1.25;
     letter-spacing: -0.025em;
@@ -99,7 +173,7 @@ main h3 {
 }
 
 main a {
-    color: #075eae;
+    color: var(--link);
     text-decoration: none;
 }
 
@@ -108,8 +182,8 @@ main a:hover {
     text-underline-offset: 3px;
 }
 
-a:focus-visible {
-    outline: 2px solid #0066cc;
+:focus-visible {
+    outline: 2px solid var(--link);
     outline-offset: 3px;
 }
 
@@ -119,14 +193,60 @@ a:focus-visible {
 }
 
 .home p {
-    max-width: 76ch;
+    max-width: 65ch;
     margin: 1rem 0 0;
     line-height: 1.7;
 }
 
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 27%;
+    column-gap: 4%;
+    align-items: center;
+}
+
+.intro h2 {
+    grid-column: 1 / -1;
+}
+
+.bio .lead {
+    color: var(--heading);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+}
+
+.triangulation {
+    width: 100%;
+    margin-top: 1rem;
+    color: var(--link);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+}
+
+.triangulation .disk {
+    fill: var(--panel);
+}
+
+.triangulation .inner-arc {
+    stroke-width: 1.6;
+}
+
+.triangulation .triangle {
+    fill: var(--accent-bg);
+    stroke-width: 2;
+}
+
+.triangulation .vertex {
+    fill: currentColor;
+    stroke: var(--page);
+}
+
 .home p a {
     text-decoration: underline;
-    text-decoration-color: #b7c9da;
+    text-decoration-color: var(--rule);
     text-underline-offset: 3px;
 }
 
@@ -140,7 +260,7 @@ a:focus-visible {
 
 .home dt {
     font-size: 0.9375rem;
-    color: #485568;
+    color: var(--muted);
     font-weight: 600;
 }
 
@@ -170,6 +290,41 @@ a:focus-visible {
 }
 
 @media (max-width: 580px) {
+    .intro {
+        grid-template-columns: 1fr 4rem;
+        gap: 0 12px;
+    }
+
+    .intro h2 {
+        grid-column: 1;
+        border: none;
+        padding: 0;
+    }
+
+    .bio {
+        grid-column: 1 / -1;
+        border-top: 2px solid var(--rule);
+        margin-top: 8px;
+    }
+
+    .triangulation {
+        grid-area: 1 / 2;
+        margin: 0;
+        stroke-width: 2.8;
+    }
+
+    .triangulation .inner-arc, .triangulation .triangle {
+        stroke-width: 3.5;
+    }
+
+    .triangulation .fine-arcs {
+        display: none;
+    }
+
+    .bio .lead {
+        font-size: 1.125rem;
+    }
+
     .home dl {
         display: block;
     }
@@ -180,7 +335,7 @@ a:focus-visible {
 
     .profile-links {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr minmax(9rem, 1fr);
         column-gap: 0.5rem;
     }
 }
@@ -199,11 +354,11 @@ a:focus-visible {
 }
 
 .papers li + li {
-    border-top: 1px solid #dfe5eb;
+    border-top: 1px solid var(--line);
 }
 
 .paper-year, .talks time, .semester {
-    color: #59687b;
+    color: var(--muted);
     font-size: 0.9375rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -212,14 +367,14 @@ a:focus-visible {
 .papers .authors, .papers .journal {
     margin: 4px 0 0;
     font-size: 0.95rem;
-    color: #485568;
+    color: var(--muted);
 }
 
 .papers .authors a {
     display: inline-block;
-    color: #315d82;
+    color: var(--secondary-link);
     text-decoration: underline;
-    text-decoration-color: #b7c9da;
+    text-decoration-color: var(--rule);
     text-underline-offset: 3px;
 }
 
@@ -233,7 +388,7 @@ a:focus-visible {
     align-items: baseline;
     column-gap: 1.25rem;
     margin-top: 4px;
-    color: #49586b;
+    color: var(--muted);
     font-size: 0.875rem;
 }
 
@@ -261,11 +416,42 @@ a:focus-visible {
 .papers p[id], .papers pre {
     margin: 6px 0 12px;
     padding: 14px 16px;
-    background: #f0f4f8;
+    background: var(--panel);
     border-radius: 5px;
     overflow-x: auto;
     font-size: 0.95rem;
     line-height: 1.6;
+}
+
+.bibtex-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+    white-space: normal;
+    user-select: none;
+    font: 0.875rem/1.5 system-ui, sans-serif;
+    color: var(--muted);
+}
+
+.copy-bibtex {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--link);
+    background: var(--page);
+    cursor: pointer;
+}
+
+.copy-bibtex:hover {
+    background: var(--accent-bg);
 }
 
 .papers pre {
@@ -299,16 +485,16 @@ a:focus-visible {
 /* --- Talks --- */
 .talks section {
     padding: 20px 0;
-    color: #384659;
+    color: var(--text);
 }
 
 .talks section + section {
-    border-top: 1px solid #dfe5eb;
+    border-top: 1px solid var(--line);
 }
 
 .talks h3 {
     display: inline;
-    color: #242f3d;
+    color: var(--heading);
 }
 
 .talks ul {
@@ -367,12 +553,12 @@ a:focus-visible {
 
 /* --- Teaching --- */
 .teaching {
-    color: #384659;
+    color: var(--text);
 }
 
 .teaching h3 {
     margin: 1.375rem 0 0;
-    color: #242f3d;
+    color: var(--heading);
 }
 
 .teaching ul {
@@ -388,7 +574,7 @@ a:focus-visible {
 }
 
 .teaching li + li {
-    border-top: 1px solid #e6ebf0;
+    border-top: 1px solid var(--line);
 }
 
 .distinctions {
@@ -406,20 +592,20 @@ a:focus-visible {
 }
 
 .merit {
-    color: #305b81;
-    background: #e9f1fb;
+    color: var(--secondary-link);
+    background: var(--accent-bg);
 }
 
 .excellent {
-    color: #785407;
-    background: #fff3cc;
+    color: var(--gold);
+    background: var(--gold-bg);
 }
 
 .course-key {
     margin: 0.5rem 0 0;
     padding-top: 1rem;
-    border-top: 1px solid #cbd6e1;
-    color: #485568;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
     font-size: 0.9rem;
 }
 
@@ -446,7 +632,7 @@ a:focus-visible {
     }
     #nav {
         width: 100%;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid var(--line);
         padding-bottom: 10px;
     }
     #nav ul {
