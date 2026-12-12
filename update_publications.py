@@ -126,9 +126,8 @@ for index, item in enumerate(items):
     year_match = re.search(r'\b(19|20)\d{2}\b', pub_date)
     year = year_match.group(0) if year_match else pub_date
 
-    if is_preprint:
-        journal_info = f"Preprint, {year}."
-    else:
+    journal_info = ""
+    if not is_preprint:
         volume = data.get('volume', '')
         issue = data.get('issue', '')
         pages = data.get('pages', '')
@@ -144,52 +143,40 @@ for index, item in enumerate(items):
         # Add Pages (e.g., ", 104392")
         if pages:
             journal_info += f", {pages}"
-            
-        # Add Year (e.g., " (2026).")
-        journal_info += f" ({year})."
-    # ------------------------------------
 
-    item_html = '\n                    <li style="margin-bottom: 15px;">\n'
-    
     if title_link:
-        item_html += f'                        <a href="{title_link}" target="_blank" rel="noopener noreferrer">{title}</a><br>\n'
-    else:
-        item_html += f'                        {title}<br>\n'
-    
-    item_html += '                        <span>\n'
-    
-    if author_names:
-        item_html += f'                        {authors_str}<br>\n'
-        
-    # Inject our beautifully formatted citation
-    item_html += f'                        {journal_info}\n'
-    
+        title = f'<a href="{title_link}" target="_blank" rel="noopener noreferrer">{title}</a>'
+
+    item = [
+        '<li>',
+        f'    <span class="paper-year">{year}</span>',
+        '    <div>',
+        f'        <h3>{title}</h3>',
+    ]
+    if authors_str:
+        item.append(f'        <p class="authors">{authors_str}</p>')
+    if journal_info:
+        item.append(f'        <p class="journal">{journal_info}.</p>')
+
+    actions = []
     if arxiv_num:
-        item_html += f'                        <br>\n'
-        item_html += f'                        arXiv: <a href="https://arxiv.org/abs/{arxiv_num}" target="_blank" rel="noopener noreferrer">{arxiv_num}</a>\n'
-        
-    item_html += f'                        <br>\n'
-    item_html += f'                        <a href="javascript:toggleAbstract(\'{paper_id}\')">\n'
-    item_html += f'                            <img src="./Images/dot4.png" id="{paper_id}Viewarrow" alt="Down Arrow" style="display: inline;">\n'
-    item_html += f'                            <img src="./Images/dot3.png" id="{paper_id}Hidearrow" alt="Up Arrow" style="display: none;">\n'
-    item_html += '                        </a>\n'
-    
-    if clean_bibtex:
-        item_html += f'                        <a href="javascript:toggleBibtex(\'bibtex_{paper_id}\')" class="bibtex-btn">BibTeX</a>\n'
-    
+        actions.append(f'<span>arXiv: <a href="https://arxiv.org/abs/{arxiv_num}" target="_blank" rel="noopener noreferrer">{arxiv_num}</a></span>')
     if abstract:
-        item_html += f'\n                        <p id="{paper_id}" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ddd; font-weight: 400;">\n'
-        item_html += f'                            <b>Abstract:</b> {abstract}\n'
-        item_html += '                        </p>'
-        
+        actions.append(f'<a href="javascript:toggleAbstract(\'{paper_id}\')" aria-controls="{paper_id}" aria-expanded="false">Abstract</a>')
     if clean_bibtex:
-        item_html += f'\n                        <div id="bibtex_{paper_id}" style="display: none; margin-top: 15px; padding: 15px; background-color: #f4f4f4; border-radius: 5px; overflow-x: auto;">\n'
-        item_html += f'                            <pre style="margin: 0; font-size: 0.85em; color: #333; font-family: monospace;"><code>{clean_bibtex.strip()}</code></pre>\n'
-        item_html += '                        </div>'
-                        
-    item_html += '\n                        </span>\n'
-    item_html += '                    </li>\n'
-    
+        actions.append(f'<a href="javascript:toggleBibtex(\'bibtex_{paper_id}\')" aria-controls="bibtex_{paper_id}" aria-expanded="false">BibTeX</a>')
+    if actions:
+        item.append('        <div class="paper-actions">')
+        item.extend(f'            {action}' for action in actions)
+        item.append('        </div>')
+
+    if abstract:
+        item.append(f'        <p id="{paper_id}" hidden><b>Abstract:</b> {abstract}</p>')
+    if clean_bibtex:
+        item.append(f'        <pre id="bibtex_{paper_id}" hidden><code>{clean_bibtex.strip()}</code></pre>')
+    item.extend(['    </div>', '</li>'])
+    item_html = "".join(f"                {line}\n" for line in item)
+
     if is_preprint:
         preprint_html += item_html
     else:
@@ -198,15 +185,9 @@ for index, item in enumerate(items):
 with open("research.html", "r", encoding="utf-8") as f:
     file_data = f.read()
 
-published_anchor = '<div id="zotero-sync-published"></div>'
-parts = file_data.split(published_anchor)
-if len(parts) > 1:
-    file_data = parts[0] + published_anchor + "\n" + published_html + "                " + parts[1]
-
-preprint_anchor = '<div id="zotero-sync-preprints"></div>'
-parts = file_data.split(preprint_anchor)
-if len(parts) > 1:
-    file_data = parts[0] + preprint_anchor + "\n" + preprint_html + "                " + parts[1]
+for section, content in [("published", published_html), ("preprints", preprint_html)]:
+    marker = f"<!-- zotero-sync-{section} -->\n"
+    file_data = file_data.replace(marker, marker + content)
 
 with open("research.html", "w", encoding="utf-8") as f:
     f.write(file_data)
