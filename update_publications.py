@@ -14,7 +14,7 @@ COAUTHOR_LINKS = {
     "Emine Yıldırım":"https://emine-yildirim.github.io/",
     "Heehyun Park": "https://sites.google.com/view/heehyunpark/home",
     "Inkee Jung" : "https://inkeej.github.io/",
-    "Yucong Lei" : "https://www.linkedin.com/in/yucong-lei-508a9b421/",
+    "Yucong Lei": "https://www.linkedin.com/in/yucong-lei-508a9b421",
     # "Another Author": "https://their-website.com",
 }
 
