@@ -73,39 +73,15 @@ h3 {
     padding-left: 10px;
 }
 
-/* Main Content Area */
+/* --- Shared content styles --- */
 #main {
     flex-grow: 1;
-}
-
-/* --- Homepage Styles (Box-Free) --- */
-.home-intro, .home-contact {
-    margin-bottom: 40px;
-}
-
-.home-intro h3, .home-contact h3 {
-    border-bottom: 2px solid #eee;
-    padding-bottom: 8px;
-    margin-bottom: 15px;
-    color: #444;
-}
-/* Remove top margin from the first element inside a card */
-.home-card > *:first-child {
-    margin-top: 0 !important;
-}
-
-/* Specifically target headers if they are still being stubborn */
-.home-card h3, .home-card h4 {
-    margin-top: 0;
-}
-/* --- Research --- */
-.research main {
     min-width: 0;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
-.research h2 {
+main h2 {
     margin: 0;
     padding-bottom: 10px;
     border-bottom: 2px solid #cbd6e1;
@@ -115,6 +91,101 @@ h3 {
     letter-spacing: -0.025em;
 }
 
+main h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+}
+
+main a {
+    color: #075eae;
+    text-decoration: none;
+}
+
+main a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 3px;
+}
+
+/* --- Home --- */
+.home section + section, .teaching section + section {
+    margin-top: 2.25rem;
+}
+
+.home p {
+    max-width: 76ch;
+    margin: 1rem 0 0;
+    line-height: 1.7;
+}
+
+.home p a {
+    text-decoration: underline;
+    text-decoration-color: #b7c9da;
+    text-underline-offset: 3px;
+}
+
+.home dl, .course-key {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    align-items: baseline;
+    row-gap: 0.6rem;
+    margin: 1rem 0;
+}
+
+.home dt {
+    font-size: 0.9375rem;
+    color: #485568;
+    font-weight: 600;
+}
+
+.home dd, .course-key dd {
+    margin: 0;
+}
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+}
+
+.profile-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.profile-links i {
+    width: 1.1em;
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+@media (max-width: 580px) {
+    .home dl {
+        display: block;
+    }
+
+    .home dt {
+        margin-top: 0.875rem;
+    }
+
+    .profile-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 0.5rem;
+    }
+}
+
+/* --- Research --- */
 .papers ol {
     margin: 0 0 24px;
     padding: 0;
@@ -131,33 +202,11 @@ h3 {
     border-top: 1px solid #dfe5eb;
 }
 
-.paper-year, .talks time {
+.paper-year, .talks time, .semester {
     color: #59687b;
     font-size: 0.9375rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-}
-
-.research h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    line-height: 1.35;
-    text-wrap: pretty;
-}
-
-.research main a {
-    color: #075eae;
-    text-decoration: none;
-}
-
-.research main a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.research main a:focus-visible {
-    outline: 2px solid #0066cc;
-    outline-offset: 3px;
 }
 
 .papers .authors, .papers .journal {
@@ -226,10 +275,6 @@ h3 {
 }
 
 @media (max-width: 768px) {
-    .research #wrapper {
-        gap: 24px;
-    }
-
     .paper-actions a {
         min-height: 44px;
     }
@@ -320,171 +365,84 @@ h3 {
     }
 }
 
-/* --- Teaching Page Styles (Cards & Rows) --- */
-.home-card {
-    background-color: #ffffff;
-    border: 1px solid #e1e4e8;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 50px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+/* --- Teaching --- */
+.teaching {
+    color: #384659;
 }
 
-.course-row {
+.teaching h3 {
+    margin: 1.375rem 0 0;
+    color: #242f3d;
+}
+
+.teaching ul {
+    padding: 0;
+    margin: 0.5rem 0 0;
+}
+
+.teaching li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr auto;
+    align-items: baseline;
+    padding: 9px 0;
+}
+
+.teaching li + li {
+    border-top: 1px solid #e6ebf0;
+}
+
+.distinctions {
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-/* Add space between course groups */
-/* 1. Reset all course-group margins to zero first */
-.course-group {
-    margin-top: 0 !important;
-}
-
-/* 2. Add the big gap ONLY between two groups */
-.course-group + .course-group {
-    margin-top: 30px !important; 
-}
-
-/* 3. Tighten the space between the header and the first group */
-.card-header + .course-group {
-    margin-top: 30px !important;
-}
-
-/* 4. Final safety check on the h4 headers */
-.course-group h4 {
-    margin-top: 0 !important;
-    margin-bottom: 10px !important;
-}
-
-.semester {
-    width: 130px;
-    font-weight: 600;
-    color: #666;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-}
-
-.role {
-    flex-grow: 1;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 0.375rem;
 }
 
-/* Tighten the space inside the card header */
-/* Force the University title to have zero bottom margin */
-.card-header h3 {
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
-    padding-bottom: 0 !important;
-    line-height: 1.2;
-}
-
-/* Force the header container to have a very small bottom margin */
-.card-header {
-    margin-bottom: 5px !important;
-    padding-bottom: 0 !important;
-}
-
-/* Ensure the very first Course Group doesn't add its own top margin */
-.course-group:first-of-type h4 {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-}
-/* Excellent Badge */
-.badge-excellent {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    background-color: #fff9db;
-    color: #856404;
-    padding: 2px 8px;
-    border: 1px solid #ffeeba;
-    border-radius: 12px;
+.merit, .excellent {
     display: inline-block;
-    letter-spacing: 0.5px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
 }
 
-/* Merit Popover System */
-.merit-tag {
-    color: #0066cc;
-    font-weight: 500;
-    text-decoration: underline dotted #0066cc;
-    text-underline-offset: 4px;
-    cursor: help;
-    position: relative;
+.merit {
+    color: #305b81;
+    background: #e9f1fb;
 }
 
-.merit-popover {
-    visibility: hidden;
-    width: 260px;
-    background-color: #2d3436;
-    color: #f1f2f6;
-    padding: 14px;
-    border-radius: 8px;
-    position: absolute;
-    bottom: 150%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 100;
-    opacity: 0;
-    transition: all 0.2s ease-in-out;
-    font-size: 0.88rem;
-    line-height: 1.5;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    pointer-events: none;
-    border: 1px solid #444;
+.excellent {
+    color: #785407;
+    background: #fff3cc;
 }
 
-.merit-popover strong {
-    color: #ffd700; /* Vivid Gold Title */
-    display: block;
-    margin-bottom: 6px;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+.course-key {
+    margin: 0.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #cbd6e1;
+    color: #485568;
+    font-size: 0.9rem;
 }
 
-.merit-popover::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    margin-left: -6px;
-    border-width: 6px;
-    border-style: solid;
-    border-color: #2d3436 transparent transparent transparent;
-}
+@media (max-width: 640px), (min-width: 769px) and (max-width: 870px) {
+    .teaching li, .course-key {
+        grid-template-columns: 6.25rem 1fr;
+    }
 
-.merit-tag:hover .merit-popover {
-    visibility: visible;
-    opacity: 1;
-    bottom: 130%;
-}
+    .semester {
+        font-size: 0.875rem;
+    }
 
-/* Awards */
-.award-highlight {
-    border-left: 4px solid #ffd700;
+    .distinctions {
+        grid-column: 2;
+        margin-top: 0.375rem;
+    }
 }
-
-.award-year {
-    font-weight: 700;
-    margin-right: 10px;
-    color: #333;
-}
-
 
 /* --- Utilities & Responsive --- */
 @media (max-width: 768px) {
     #wrapper {
         flex-direction: column;
+        gap: 24px;
     }
     #nav {
         width: 100%;

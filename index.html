@@ -3,31 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wonwoo Kang - Home</title>    
-    <link rel="icon" type="image/png" href="./Images/favicon.png">    
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <title>Wonwoo Kang - Home</title>
+    <link rel="icon" type="image/png" href="./Images/favicon.png">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    
-    <link rel="stylesheet" href="main.css">
 
-    <style>
-        .social-icons {
-            margin-top: 20px;
-            display: flex;
-            gap: 25px; /* Adds perfect spacing between the icons */
-            font-size: 1.8em; /* Controls how large the icons are */
-        }
-        .social-icons a {
-            color: #555; /* Neutral grey to match standard academic text */
-            transition: color 0.3s ease, transform 0.2s ease;
-        }
-        .social-icons a:hover {
-            color: #0073e6; /* Turns a nice hyperlink-blue on hover */
-            transform: translateY(-3px); /* Gives the icon a slight interactive "lift" */
-        }
-    </style>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
 
@@ -36,48 +18,46 @@
     <div id="wrapper">
         <nav id="nav">
             <ul>
-                <li class="current"><a href="index.html">Home</a></li>
+                <li class="current"><a aria-current="page" href="index.html">Home</a></li>
                 <li><a href="research.html">Research</a></li>
                 <li><a href="talks.html">Talks</a></li>
-                <li><a href="teaching.html">Teaching</a></li> 
+                <li><a href="teaching.html">Teaching</a></li>
                 <li><a href="CV.pdf">CV</a></li>
             </ul>
         </nav>
 
-        <main id="main">
-            <div id="maintext">
-                
-                <section class="home-intro">
-                    <h3>About Me</h3>
-                    <p>
-                        Welcome! I am a postdoc researcher in mathematics. I'm currently working at ICMS-Sofia. 
-                        My research interests include <b>cluster algebras</b>, 
-                        <b>topological data analysis (TDA)</b>, and <b>quantitative finance</b>. <br><br>
+        <main id="main" class="home">
+            <section>
+                <h2>About Me</h2>
+                <p>
+                    Welcome! I am a postdoc researcher in mathematics. I'm currently working at ICMS-Sofia.
+                    My research interests include <b>cluster algebras</b>,
+                    <b>topological data analysis (TDA)</b>, and <b>quantitative finance</b>.
+                </p>
+                <p>
+                    I am a postdoctoral researcher in <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer">International Center for Mathematical Sciences – Sofia (ICMS-Sofia)</a>.
+                    I did my Ph.D at <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois, Urbana Champaign</a>. My advisor was Professor <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat Kedem</a>.
+                </p>
+            </section>
 
-                        I am a postdoctoral researcher in <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer">International Center for Mathematical Sciences – Sofia (ICMS-Sofia)</a>.
-                        I did my Ph.D at <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois, Urbana Champaign</a>. My advisor was Professor <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat Kedem</a>.
-                    </p>
-                </section>
-                
-                <section class="home-contact">
-                    <h3>Contact Information</h3>
-                    <p>
-                        <b>Email:</b> wonk at math dot bas dot bg <br>
-                        <b>Office:</b> Room 316, Institute of Mathematics and Informatics <br>
-                        <b>Mailing Address:</b> Geo Milev, ul. "Akad. Georgi Bonchev" 8, 1113 Sofia, Bulgaria
-                    </p>
-
-                    <div class="social-icons">
-                        <a href="mailto:wonk@math.bas.bg" title="Email me"><i class="fas fa-envelope"></i></a>
-                        <a href="https://scholar.google.com/citations?user=E0xMh8AAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-                        <a href="https://www.linkedin.com/in/wonwoo-kang-31270a152/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/Wonwoo123" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-                    </div>
-                </section>
-
-            </div>
+            <section>
+                <h2>Contact Information</h2>
+                <dl>
+                    <dt>Email</dt>
+                    <dd>wonk at math dot bas dot bg</dd>
+                    <dt>Office</dt>
+                    <dd>Room 316, Institute of Mathematics and Informatics</dd>
+                    <dt>Mailing Address</dt>
+                    <dd>Geo Milev, ul. "Akad. Georgi Bonchev" 8, 1113 Sofia, Bulgaria</dd>
+                </dl>
+                <div class="profile-links">
+                    <a href="mailto:wonk@math.bas.bg"><i class="fas fa-envelope" aria-hidden="true"></i>Email me</a>
+                    <a href="https://scholar.google.com/citations?user=E0xMh8AAAAAJ" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+                    <a href="https://www.linkedin.com/in/wonwoo-kang-31270a152/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                    <a href="https://github.com/Wonwoo123" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+                </div>
+            </section>
         </main>
     </div>
-
 </body>
 </html>
