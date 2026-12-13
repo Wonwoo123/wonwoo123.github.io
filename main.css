@@ -1,15 +1,15 @@
 :root {
     color-scheme: light;
-    --page: #fdfdfd;
-    --text: #283442;
-    --heading: #202c3b;
-    --muted: #526175;
-    --link: #075eae;
-    --secondary-link: #315d82;
-    --rule: #cbd6e1;
-    --line: #dfe5eb;
-    --panel: #f0f4f8;
-    --accent-bg: #e2effd;
+    --page: #fffefa;
+    --text: #28394c;
+    --heading: #162c45;
+    --muted: #4b5e70;
+    --link: #075fa8;
+    --secondary-link: #285d87;
+    --rule: #d3dce2;
+    --line: #dce1e5;
+    --panel: #f6f7f8;
+    --accent-bg: #e6f0fa;
     --gold: #785407;
     --gold-bg: #fff3cc;
 }
@@ -30,50 +30,165 @@
     --gold-bg: #483a21;
 }
 
-/* --- Global Styles --- */
+/* Shared page layout and typography */
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
     color: var(--text);
     max-width: 1000px;
     margin: 0 auto;
     padding: 20px;
-    background-color: var(--page);
+    background: var(--page);
 }
 
-/* --- Header and theme --- */
+#wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+main {
+    min-width: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+h1, h2 {
+    margin: 0;
+    color: var(--heading);
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.032em;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 1.6875rem;
+}
+
+h1 [lang="ko"] {
+    display: block;
+    margin-top: 4px;
+    font: 500 0.9375rem/1.35 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+h2 {
+    font-size: 1.625rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.page-title {
+    font-size: 2.0625rem;
+    padding: 0;
+    border: 0;
+}
+
+h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+}
+
+/* Navigation and color theme */
 .site-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin: 10px 0 30px;
+    gap: clamp(16px, 3vw, 44px);
+    margin-bottom: 36px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--rule);
 }
 
-h1 {
+.site-header h1 {
+    margin-right: auto;
+}
+
+#nav {
+    align-self: stretch;
+    display: flex;
+}
+
+#nav ul {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 3vw, 36px);
+    list-style: none;
+    padding: 0;
     margin: 0;
-    font-size: clamp(1.45rem, 7.4vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -0.035em;
-    color: var(--heading);
+}
+
+#nav li {
+    display: flex;
+}
+
+#nav a {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    min-height: 40px;
+    gap: 4px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+#nav small {
+    font-size: 0.68em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+#nav a:hover, #nav [aria-current] {
+    color: var(--link);
+}
+
+#nav [aria-current] {
+    font-weight: 650;
+}
+
+#nav [aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -18px;
+    height: 2px;
+    background: currentColor;
 }
 
 .theme-picker {
     display: flex;
     flex-shrink: 0;
-    padding: 3px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--panel);
     margin: 0;
+    padding: 2px;
+    border-radius: 24px;
+    border: 1px solid var(--rule);
 }
 
 .theme-picker label {
     position: relative;
     display: grid;
     place-items: center;
-    width: clamp(32px, 9.5vw, 38px);
-    height: 36px;
+    width: clamp(30px, 8.5vw, 36px);
+    height: 34px;
     color: var(--muted);
 }
 
@@ -84,7 +199,7 @@ h1 {
     width: 100%;
     height: 100%;
     margin: 0;
-    border-radius: 7px;
+    border-radius: 24px;
     cursor: pointer;
 }
 
@@ -95,143 +210,116 @@ h1 {
 
 .theme-picker input:checked {
     background: var(--accent-bg);
-    box-shadow: inset 0 0 0 1px var(--link);
 }
 
 .theme-picker input:is(:checked, :hover) + svg {
     color: var(--link);
 }
 
-h3 {
-    letter-spacing: -0.02em;
+@media (min-width: 769px) and (max-width: 960px) {
+    .site-header, #nav ul {
+        gap: 16px;
+    }
+
+    .site-header h1 {
+        font-size: 1.4rem;
+    }
 }
 
-/* --- Layout Wrapper --- */
-#wrapper {
-    display: flex;
-    gap: 40px;
+@media (max-width: 768px) {
+    .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px 4px;
+        margin: 6px 0 24px;
+        padding: 0;
+    }
+
+    h1 {
+        font-size: clamp(1.4375rem, 7vw, 2.3125rem);
+    }
+
+    h2 {
+        font-size: 1.375rem;
+    }
+
+    .page-title {
+        font-size: 1.6875rem;
+    }
+
+    #nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    #nav ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0 8px;
+    }
+
+    #nav a {
+        min-height: 44px;
+    }
+
+    #nav [aria-current]::after {
+        bottom: -1px;
+    }
 }
 
-/* Sidebar Navigation */
-#nav {
-    width: 150px;
-    flex-shrink: 0;
+@media (max-width: 365px) {
+    #nav {
+        font-size: 0.875rem;
+    }
+
+    #nav small, .profile-links i {
+        display: none;
+    }
 }
 
-#nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    position: sticky;
-    top: 20px;
-}
-
-#nav li {
-    margin-bottom: 10px;
-}
-
-#nav a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    text-decoration: none;
-    color: var(--link);
-    font-weight: 400;
-}
-
-#nav small {
-    color: var(--muted);
-    font-size: 0.68em;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-}
-
-#nav a:hover {
-    text-decoration: underline;
-}
-
-#nav li.current a {
-    font-weight: 700;
-    color: var(--heading);
-    border-left: 3px solid var(--text);
-    padding-left: 10px;
-}
-
-/* --- Shared content styles --- */
-#main {
-    flex-grow: 1;
-    min-width: 0;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-main h2 {
-    margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--rule);
-    color: var(--heading);
-    font-size: 1.4rem;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-}
-
-main h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    line-height: 1.35;
-    text-wrap: pretty;
-}
-
-main a {
-    color: var(--link);
-    text-decoration: none;
-}
-
-main a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-:focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 3px;
-}
-
-/* --- Home --- */
-.home section + section, .teaching section + section {
-    margin-top: 2.25rem;
-}
-
-.home p {
-    max-width: 65ch;
-    margin: 1rem 0 0;
-    line-height: 1.7;
-    text-wrap: pretty;
-}
-
-.intro {
+/* Homepage profile */
+.homepage {
     display: grid;
-    grid-template-columns: 1fr 27%;
-    column-gap: 4%;
-    align-items: center;
+    grid-template-columns: 318px minmax(0, 1fr);
+    column-gap: 60px;
 }
 
-.intro h2 {
+.homepage .site-header {
     grid-column: 1 / -1;
+    margin-bottom: 46px;
 }
 
-.bio .lead {
-    color: var(--heading);
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -0.015em;
+.identity {
+    text-align: center;
+}
+
+.identity h1 {
+    font-size: 2.25rem;
+}
+
+.identity h1 [lang="ko"] {
+    margin-top: 6px;
+    font-size: 1.125rem;
+}
+
+.role {
+    color: var(--muted);
+    margin: 12px 0 0;
     text-wrap: balance;
 }
 
+.role a {
+    display: block;
+    width: fit-content;
+    margin: auto;
+    font-weight: 550;
+}
+
 .triangulation {
-    width: 100%;
-    margin-top: 1rem;
+    display: block;
+    width: 210px;
+    margin: 0 auto 15px;
     color: var(--link);
     fill: none;
     stroke: currentColor;
@@ -256,9 +344,32 @@ main a:hover {
     stroke: var(--page);
 }
 
+.home h2 {
+    font-size: 1.8rem;
+    padding: 0;
+    border: 0;
+}
+
+.home section + section {
+    margin-top: 30px;
+    padding-top: 27px;
+    border-top: 1px solid var(--rule);
+}
+
+.home p {
+    margin: 14px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.68;
+    text-wrap: pretty;
+}
+
+.home .interests {
+    font-size: 1.125rem;
+}
+
 .home p a {
     text-decoration: underline;
-    text-decoration-color: var(--secondary-link);
+    text-decoration-color: var(--rule);
     text-underline-offset: 4px;
 }
 
@@ -272,7 +383,6 @@ main a:hover {
 
 .bio .education a {
     color: var(--secondary-link);
-    text-decoration-color: var(--rule);
 }
 
 .bio .personal {
@@ -341,14 +451,13 @@ main a:hover {
 
 .home dl, .course-key {
     display: grid;
-    grid-template-columns: 8.5rem 1fr;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
     align-items: baseline;
-    row-gap: 0.6rem;
-    margin: 1rem 0;
+    row-gap: 12px;
 }
 
 .home dl {
-    margin-top: 0.6rem;
+    margin: 14px 0 0;
 }
 
 .home dt {
@@ -401,89 +510,153 @@ main a:hover {
 .profile-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
+    justify-content: center;
+    gap: 0 17px;
+    margin-top: 14px;
 }
 
 .profile-links a {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    gap: 5px;
+    min-height: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
 .profile-links i {
     width: 1.1em;
     text-align: center;
-    font-size: 1.25rem;
+    font-size: 1.08rem;
 }
 
-@media (max-width: 580px) {
-    .home h2 {
-        font-size: 1.25rem;
-    }
-
-    .home p {
-        margin-top: 12px;
-        line-height: 1.58;
-    }
-
-    .intro {
-        grid-template-columns: 1fr 3.35rem;
-        gap: 0 12px;
-    }
-
-    .intro h2 {
-        grid-column: 1;
-        border: none;
-        padding: 0;
-    }
-
-    .bio {
-        grid-column: 1 / -1;
-        border-top: 2px solid var(--rule);
-        margin-top: 8px;
-    }
-
-    .triangulation {
-        grid-area: 1 / 2;
-        margin: 0;
-        stroke-width: 2.8;
-    }
-
-    .triangulation .inner-arc, .triangulation .triangle {
-        stroke-width: 3.5;
-    }
-
-    .triangulation .fine-arcs {
-        display: none;
-    }
-
-    .bio .lead {
-        font-size: 1.125rem;
-        line-height: 1.4;
-    }
-
-    .home dl {
-        display: block;
-    }
-
-    .home dt {
-        margin-top: 0.65rem;
+@media (min-width: 769px) and (max-width: 980px) {
+    .homepage {
+        grid-template-columns: 300px minmax(0, 1fr);
+        column-gap: 30px;
     }
 
     .profile-links {
-        column-gap: 1rem;
+        gap: 0 10px;
     }
 
     .profile-links a {
-        gap: 4px;
-        font-size: 0.875rem;
+        font-size: 0.825rem;
     }
 
     .profile-links i {
-        font-size: 1.05rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 980px) {
+    .home dl {
+        display: block;
+        margin-top: 10px;
+    }
+
+    .home dt {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Move the single bilingual heading above the navigation on phones. */
+    .homepage {
+        grid-template-columns: clamp(72px, 23vw, 92px) minmax(0, 1fr) auto;
+        column-gap: 0;
+        align-items: center;
+        padding-top: 26px;
+    }
+
+    .homepage .site-header, .identity {
+        display: contents;
+    }
+
+    .identity h1 {
+        grid-area: 1 / 1 / 2 / 3;
+        font-size: clamp(1.4375rem, 7vw, 2.3125rem);
+        text-align: left;
+    }
+
+    .identity h1 [lang="ko"] {
+        font-size: 0.9375rem;
+        margin-top: 4px;
+    }
+
+    .homepage .theme-picker {
+        grid-area: 1 / 3;
+    }
+
+    .homepage #nav {
+        margin: 12px 0 20px;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .triangulation {
+        grid-area: 3 / 1;
+        width: 100%;
+        margin: 0;
+        stroke-width: 1.9;
+    }
+
+    .triangulation .inner-arc, .triangulation .triangle {
+        stroke-width: 2.5;
+    }
+
+    .role {
+        grid-area: 3 / 2 / 4 / -1;
+        margin: 0 0 0 18px;
+        text-align: left;
+        font-size: 1.075rem;
+        line-height: 1.45;
+        font-weight: 500;
+        color: var(--text);
+    }
+
+    .role a {
+        margin: 0;
+    }
+
+    .profile-links {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        margin: 8px 3px 10px;
+    }
+
+    .home {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--rule);
+        padding-top: 4px;
+    }
+
+    .intro h2 {
+        display: none;
+    }
+
+    .home p, .home .interests {
+        margin-top: 12px;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .home section + section {
+        margin-top: 22px;
+        padding-top: 18px;
+    }
+
+    .home h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 365px) {
+    .role {
+        font-size: 1rem;
+    }
+
+    .profile-links a {
+        font-size: 0.84rem;
     }
 }
 
@@ -493,8 +666,9 @@ main a:hover {
 }
 
 .research-overview p {
-    max-width: 76ch;
-    margin: 0.875rem 0 0;
+    max-width: 86ch;
+    margin: 12px 0 0;
+    font-size: 1.0625rem;
     line-height: 1.6;
     text-wrap: pretty;
 }
@@ -502,19 +676,19 @@ main a:hover {
 .area-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin-bottom: 32px;
 }
 
 .area-filters button {
-    padding: 7px 12px;
+    padding: 6px 14px;
     border: 1px solid var(--rule);
-    border-radius: 6px;
+    border-radius: 2rem;
     background: transparent;
-    color: var(--secondary-link);
+    color: var(--text);
     font: inherit;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 550;
     cursor: pointer;
 }
 
@@ -535,7 +709,7 @@ main a:hover {
 }
 
 .papers ol {
-    margin: 0 0 24px;
+    margin: 0 0 18px;
     padding: 0;
 }
 
@@ -543,7 +717,7 @@ main a:hover {
     display: grid;
     grid-template-columns: 4.25rem minmax(0, 1fr);
     align-items: baseline;
-    padding: 18px 0 12px;
+    padding: 18px 0 14px;
 }
 
 .papers li:not([hidden]) ~ li {
@@ -553,8 +727,12 @@ main a:hover {
 .paper-year, .talks time, .semester {
     color: var(--muted);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 550;
     font-variant-numeric: tabular-nums;
+}
+
+.paper-year {
+    letter-spacing: 0.025em;
 }
 
 .papers .authors, .papers .journal {
@@ -578,18 +756,37 @@ main a:hover {
 .paper-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 1.25rem;
-    margin-top: 4px;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 10px 0;
     color: var(--muted);
     font-size: 0.875rem;
 }
 
-.paper-actions a {
+.paper-actions span {
+    margin-right: 5px;
+}
+
+.paper-actions a, .talks .related-paper, .talks .notes {
     display: inline-flex;
     align-items: center;
-    min-height: 2.25rem;
-    font-weight: 600;
+    min-height: 30px;
+    font-size: 0.875rem;
+    font-weight: 550;
+}
+
+.paper-actions [aria-expanded], .talks .related-paper, .talks .notes {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 0 10px;
+    color: var(--secondary-link);
+}
+
+.paper-actions [aria-expanded]:hover, .paper-actions [aria-expanded="true"],
+.talks .related-paper:hover, .talks .notes:hover {
+    background: var(--accent-bg);
+    color: var(--link);
+    text-decoration: none;
 }
 
 .paper-actions [aria-expanded]::after {
@@ -613,7 +810,6 @@ main a:hover {
     margin: 0 0 6px;
     color: var(--muted);
     font-size: 0.875rem;
-    font-style: italic;
 }
 
 :is(.proceedings, .related-talks) [aria-hidden] {
@@ -627,6 +823,7 @@ main a:hover {
 
 .papers .venue a {
     text-decoration: underline;
+    text-decoration-color: var(--rule);
     text-underline-offset: 3px;
 }
 
@@ -698,12 +895,30 @@ main a:hover {
 }
 
 @media (max-width: 768px) {
-    .area-filters button {
-        min-height: 40px;
+    .research-overview p {
+        font-size: 1rem;
     }
 
-    .paper-actions a {
-        min-height: 44px;
+    .area-filters {
+        gap: 6px;
+        margin-bottom: 25px;
+    }
+
+    .area-filters button {
+        min-height: 40px;
+        padding: 6px 12px;
+    }
+
+    .paper-actions {
+        gap: 5px 8px;
+    }
+
+    .paper-actions span {
+        margin-right: 1px;
+    }
+
+    .paper-actions a, .talks .related-paper, .talks .notes {
+        min-height: 36px;
     }
 }
 
@@ -714,19 +929,20 @@ main a:hover {
         padding: 14px 0 8px;
     }
 
-    .papers ol {
-        margin-bottom: 20px;
+    .papers h3 {
+        text-wrap: balance;
     }
+}
 
-    .paper-actions {
-        column-gap: clamp(0.5rem, 10vw - 1.5rem, 1rem);
+@media (max-width: 380px) {
+    .paper-actions span {
+        flex-basis: 100%;
     }
 }
 
 /* --- Talks --- */
 .talks section {
-    padding: 20px 0;
-    color: var(--text);
+    padding: 22px 0 18px;
 }
 
 .talks section + section {
@@ -734,8 +950,11 @@ main a:hover {
 }
 
 .talks h3 {
-    display: inline;
     color: var(--heading);
+}
+
+.talks .related-paper, .talks .notes {
+    margin: 10px 6px 0 0;
 }
 
 .talks ul {
@@ -750,20 +969,11 @@ main a:hover {
     padding: 4px 0;
 }
 
-.talks time {
-    font-size: 0.875rem;
-}
-
-.talks .related-paper, .talks .notes, .talks .recording {
+.talks .recording {
     margin-left: 0.5rem;
     font-size: 0.875rem;
     font-weight: 600;
     white-space: nowrap;
-}
-
-.talks a.related-paper, .talks a.notes {
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .recording::before {
@@ -776,14 +986,12 @@ main a:hover {
 }
 
 @media (max-width: 580px) {
-    .talks h3 {
-        display: block;
-        text-wrap: balance;
+    .talks section {
+        padding: 18px 0 14px;
     }
 
-    .talks .related-paper, .talks .notes {
-        display: inline-block;
-        margin: 4px 12px 0 0;
+    .talks time {
+        font-size: 0.875rem;
     }
 
     .talks li {
@@ -793,12 +1001,20 @@ main a:hover {
 }
 
 /* --- Teaching --- */
-.teaching {
-    color: var(--text);
+.teaching h2 {
+    text-wrap: balance;
+}
+
+.teaching section {
+    margin-top: 2.25rem;
+}
+
+.teaching section:first-of-type {
+    margin-top: 1.5rem;
 }
 
 .teaching h3 {
-    margin: 1.375rem 0 0;
+    margin: 1.25rem 0 0;
     color: var(--heading);
 }
 
@@ -809,9 +1025,10 @@ main a:hover {
 
 .teaching li {
     display: grid;
-    grid-template-columns: 8.5rem 1fr auto;
+    grid-template-columns: 8.25rem minmax(0, 1fr) auto;
     align-items: baseline;
-    padding: 9px 0;
+    padding: 10px 0;
+    text-wrap: pretty;
 }
 
 .teaching li + li {
@@ -826,8 +1043,8 @@ main a:hover {
 
 .merit, .excellent {
     display: inline-block;
-    padding: 2px 8px;
-    border-radius: 4px;
+    padding: 2px 10px;
+    border-radius: 2rem;
     font-size: 0.8125rem;
     font-weight: 600;
 }
@@ -850,9 +1067,9 @@ main a:hover {
     font-size: 0.9rem;
 }
 
-@media (max-width: 640px), (min-width: 769px) and (max-width: 870px) {
+@media (max-width: 660px) {
     .teaching li, .course-key {
-        grid-template-columns: 6.25rem 1fr;
+        grid-template-columns: 6.25rem minmax(0, 1fr);
     }
 
     .semester {
@@ -862,50 +1079,5 @@ main a:hover {
     .distinctions {
         grid-column: 2;
         margin-top: 0.375rem;
-    }
-}
-
-/* --- Utilities & Responsive --- */
-@media (max-width: 768px) {
-    .site-header {
-        margin-bottom: 16px;
-    }
-    #wrapper {
-        flex-direction: column;
-        gap: 16px;
-    }
-    .home section + section {
-        margin-top: 24px;
-    }
-    #nav {
-        width: 100%;
-        border-bottom: 1px solid var(--line);
-    }
-    #nav ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        max-width: 24rem;
-        gap: 0.5rem;
-    }
-    #nav li {
-        margin: 0;
-    }
-    #nav a {
-        min-height: 44px;
-    }
-    #nav li.current a {
-        border: 0;
-        padding: 0;
-        border-bottom: 2px solid currentColor;
-    }
-}
-
-@media (max-width: 360px) {
-    #nav {
-        font-size: 0.875rem;
-    }
-    #nav small, .profile-links i {
-        display: none;
     }
 }

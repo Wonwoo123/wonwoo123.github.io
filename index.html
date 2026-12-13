@@ -17,6 +17,7 @@
         "mainEntity": {
             "@type": "Person",
             "name": "Wonwoo Kang",
+            "alternateName": "강원우",
             "url": "https://wonwoo123.github.io/",
             "jobTitle": "Postdoctoral researcher in mathematics",
             "affiliation": {
@@ -44,100 +45,100 @@
 
     <link rel="stylesheet" href="main.css">
 </head>
-<body>
-
-    <header class="site-header">
-        <h1>Wonwoo Kang</h1>
-    </header>
-
-    <div id="wrapper">
-        <nav id="nav">
+<body class="homepage">
+    <div class="site-header">
+        <nav id="nav" aria-label="Main">
             <ul>
-                <li class="current"><a aria-current="page" href="index.html">Home</a></li>
+                <li><a aria-current="page" href="index.html">Home</a></li>
                 <li><a href="research.html">Research</a></li>
                 <li><a href="talks.html">Talks</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
                 <li><a href="CV.pdf" aria-label="CV (PDF)">CV <small>PDF</small></a></li>
             </ul>
         </nav>
-
-        <main id="main" class="home">
-            <section class="intro">
-                <h2>About Me</h2>
-                <div class="bio">
-                    <p class="lead">
-                        I’m a postdoctoral researcher in mathematics at
-                        <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer" title="International Center for Mathematical Sciences – Sofia">ICMS–Sofia</a>.
-                    </p>
-                    <p class="interests">
-                        I study how curves on surfaces encode identities in <a href="research.html?area=cluster-algebras">cluster&nbsp;algebras</a>.
-                        I also work on <a href="research.html?area=tda">topological data analysis</a>,
-                        <a href="research.html?area=network-science">network&nbsp;science</a>, and
-                        <a href="research.html?area=finance">quantitative&nbsp;finance</a>.
-                    </p>
-                    <p class="education">
-                        I earned my Ph.D. at the <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois Urbana-Champaign</a>,
-                        where <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat&nbsp;Kedem</a> was my advisor.
-                    </p>
-                    <p class="personal">
-                        Outside of mathematics, I enjoy classic films, wine, and whisk(e)y.
-                        <a class="photo-link" href="Images/wine-and-whisky.jpg" aria-label="View wine and whisky photos" title="View wine and whisky photos">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3.5 6.5h4L9 4h6l1.5 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5Z"/>
-                                <circle cx="12" cy="13" r="4"/>
-                            </svg>
-                        </a>
-                    </p>
-                </div>
-                <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
-                    <!-- Geodesic arcs in the Poincaré disk, repeated in three sectors. -->
-                    <defs>
-                        <g id="edge">
-                            <path d="M0 -100 A26.795 26.795 0 0 0 50 -86.603" />
-                            <path class="fine-arcs" d="M0 -100 A13.165 13.165 0 0 0 25.882 -96.593 A13.165 13.165 0 0 0 50 -86.603" stroke-width=".75" />
-                        </g>
-                        <g id="sector">
-                            <use href="#edge" />
-                            <use href="#edge" transform="rotate(30)" />
-                            <use href="#edge" transform="rotate(60)" />
-                            <use href="#edge" transform="rotate(90)" />
-                            <path class="inner-arc" d="M0 -100 A57.735 57.735 0 0 0 86.603 -50 A57.735 57.735 0 0 0 86.603 50" />
-                            <circle cx="86.603" cy="-50" r="2.6" />
-                        </g>
-                    </defs>
-                    <circle class="disk" r="100" />
-                    <use href="#sector" />
-                    <use href="#sector" transform="rotate(120)" />
-                    <use href="#sector" transform="rotate(240)" />
-                    <path class="triangle" d="M0 -100 A173.205 173.205 0 0 0 86.603 50 A173.205 173.205 0 0 0 -86.603 50 A173.205 173.205 0 0 0 0 -100Z" />
-                    <circle class="vertex" cy="-100" r="4" />
-                    <circle class="vertex" cx="86.603" cy="50" r="4" />
-                    <circle class="vertex" cx="-86.603" cy="50" r="4" />
-                </svg>
-            </section>
-
-            <section>
-                <h2>Contact</h2>
-                <dl>
-                    <dt>Email</dt>
-                    <dd class="email">
-                        <a href="mailto:wonk@math.bas.bg">wonk@math.bas.bg</a>
-                        <button type="button" hidden>Copy email</button>
-                        <span role="status"></span>
-                    </dd>
-                    <dt>Office</dt>
-                    <dd>Room 316, Institute of Mathematics and Informatics</dd>
-                    <dt>Mailing Address</dt>
-                    <dd>Geo Milev, ul. "Akad. Georgi Bonchev" 8, 1113 Sofia, Bulgaria</dd>
-                </dl>
-                <div class="profile-links">
-                    <a href="https://scholar.google.com/citations?user=E0xMh8AAAAAJ" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
-                    <a href="https://www.linkedin.com/in/wonwoo-kang-31270a152/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
-                    <a href="https://github.com/Wonwoo123" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-                </div>
-            </section>
-        </main>
     </div>
+
+    <header class="identity">
+        <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
+            <!-- Geodesic arcs in the Poincaré disk, repeated in three sectors. -->
+            <defs>
+                <g id="edge">
+                    <path d="M0 -100 A26.795 26.795 0 0 0 50 -86.603" />
+                    <path class="fine-arcs" d="M0 -100 A13.165 13.165 0 0 0 25.882 -96.593 A13.165 13.165 0 0 0 50 -86.603" stroke-width=".75" />
+                </g>
+                <g id="sector">
+                    <use href="#edge" />
+                    <use href="#edge" transform="rotate(30)" />
+                    <use href="#edge" transform="rotate(60)" />
+                    <use href="#edge" transform="rotate(90)" />
+                    <path class="inner-arc" d="M0 -100 A57.735 57.735 0 0 0 86.603 -50 A57.735 57.735 0 0 0 86.603 50" />
+                    <circle cx="86.603" cy="-50" r="2.6" />
+                </g>
+            </defs>
+            <circle class="disk" r="100" />
+            <use href="#sector" />
+            <use href="#sector" transform="rotate(120)" />
+            <use href="#sector" transform="rotate(240)" />
+            <path class="triangle" d="M0 -100 A173.205 173.205 0 0 0 86.603 50 A173.205 173.205 0 0 0 -86.603 50 A173.205 173.205 0 0 0 0 -100Z" />
+            <circle class="vertex" cy="-100" r="4" />
+            <circle class="vertex" cx="86.603" cy="50" r="4" />
+            <circle class="vertex" cx="-86.603" cy="50" r="4" />
+        </svg>
+        <h1>Wonwoo Kang <span lang="ko">강원우</span></h1>
+        <p class="role">
+            Postdoctoral researcher in mathematics
+            <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer" title="International Center for Mathematical Sciences – Sofia">ICMS–Sofia</a>
+        </p>
+        <div class="profile-links">
+            <a href="https://scholar.google.com/citations?user=E0xMh8AAAAAJ" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+            <a href="https://www.linkedin.com/in/wonwoo-kang-31270a152/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+            <a href="https://github.com/Wonwoo123" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+        </div>
+    </header>
+
+    <main id="main" class="home">
+        <section class="intro">
+            <h2>About Me</h2>
+            <div class="bio">
+                <p class="interests">
+                    I study how curves on surfaces encode identities in <a href="research.html?area=cluster-algebras">cluster&nbsp;algebras</a>.
+                    I also work on <a href="research.html?area=tda">topological data analysis</a>,
+                    <a href="research.html?area=network-science">network&nbsp;science</a>, and
+                    <a href="research.html?area=finance">quantitative&nbsp;finance</a>.
+                </p>
+                <p class="education">
+                    I earned my Ph.D. at the <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois Urbana-Champaign</a>,
+                    where <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat&nbsp;Kedem</a> was my advisor.
+                </p>
+                <p class="personal">
+                    Outside of mathematics, I enjoy classic films, wine, and whisk(e)y.
+                    <a class="photo-link" href="Images/wine-and-whisky.jpg" aria-label="View wine and whisky photos" title="View wine and whisky photos">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3.5 6.5h4L9 4h6l1.5 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <dl>
+                <dt>Email</dt>
+                <dd class="email">
+                    <a href="mailto:wonk@math.bas.bg">wonk@math.bas.bg</a>
+                    <button type="button" hidden>Copy email</button>
+                    <span role="status"></span>
+                </dd>
+                <dt>Office</dt>
+                <dd>Room 316, Institute of Mathematics and Informatics</dd>
+                <dt>Mailing Address</dt>
+                <dd>Geo Milev, ul. "Akad. Georgi Bonchev" 8, 1113 Sofia, Bulgaria</dd>
+            </dl>
+        </section>
+    </main>
+
     <dialog id="photo-viewer" aria-label="Wine and whisky photos" closedby="any">
         <form method="dialog">
             <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
