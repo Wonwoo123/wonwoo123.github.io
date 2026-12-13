@@ -18,6 +18,17 @@ COAUTHOR_LINKS = {
     # "Another Author": "https://their-website.com",
 }
 
+# Match proceedings by arXiv ID so changes to titles or publication status are safe.
+RELATED_PROCEEDINGS = {
+    "2409.04957": (
+        '<a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/81.html" '
+        'target="_blank" rel="noopener noreferrer">FPSAC 2024</a> · '
+        '<a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/81.pdf" '
+        'target="_blank" rel="noopener noreferrer" aria-label="FPSAC 2024 paper (PDF)">PDF</a>'
+    ),
+    "2405.13302": "COMPLEX NETWORKS 2026 (to appear)",
+}
+
 # Helper function to cleanly strip any field from a BibTeX string
 def strip_bibtex_field(bibtex_str, field_name):
     match = re.search(r"^\s*" + field_name + r"\s*=\s*\{", bibtex_str, re.MULTILINE | re.IGNORECASE)
@@ -169,6 +180,20 @@ for index, item in enumerate(items):
         item.append('        <div class="paper-actions">')
         item.extend(f'            {action}' for action in actions)
         item.append('        </div>')
+
+    proceedings_id = arxiv_num
+    if not proceedings_id:
+        match = re.search(
+            r'(?:10\.48550/arxiv\.|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5})(?:v\d+)?\b',
+            f'{doi} {paper_url}', re.I
+        )
+        if match:
+            proceedings_id = match.group(1)
+    if proceedings_id in RELATED_PROCEEDINGS:
+        item.append(
+            '        <p class="proceedings"><span aria-hidden="true">↳</span> '
+            f'Related proceedings <span class="venue">{RELATED_PROCEEDINGS[proceedings_id]}</span></p>'
+        )
 
     if abstract:
         item.append(f'        <p id="{paper_id}" hidden><b>Abstract:</b> {abstract}</p>')
