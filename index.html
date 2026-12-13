@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="./theme.js"></script>
     <script defer src="./email.js"></script>
+    <script defer src="./photo.js"></script>
     <title>Wonwoo Kang | Mathematician at ICMS-Sofia</title>
     <meta name="description" content="Wonwoo Kang is a postdoctoral researcher at ICMS-Sofia working on cluster algebras, topological data analysis, network science, and quantitative finance.">
     <link rel="canonical" href="https://wonwoo123.github.io/">
@@ -74,9 +75,18 @@
                         <a href="research.html?area=network-science">network&nbsp;science</a>, and
                         <a href="research.html?area=finance">quantitative&nbsp;finance</a>.
                     </p>
-                    <p>
+                    <p class="education">
                         I earned my Ph.D. at the <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois Urbana-Champaign</a>,
                         where <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat&nbsp;Kedem</a> was my advisor.
+                    </p>
+                    <p class="personal">
+                        Outside of mathematics, I enjoy classic films, wine, and whisk(e)y.
+                        <a class="photo-link" href="Images/wine-and-whisky.jpg" aria-label="View wine and whisky photos" title="View wine and whisky photos">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 6.5h4L9 4h6l1.5 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                        </a>
                     </p>
                 </div>
                 <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
@@ -128,5 +138,10 @@
             </section>
         </main>
     </div>
+    <dialog id="photo-viewer" aria-label="Wine and whisky photos" closedby="any">
+        <form method="dialog">
+            <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+        </form>
+    </dialog>
 </body>
 </html>
