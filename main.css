@@ -413,6 +413,50 @@ main a:hover {
     transform: translateY(0.2em) rotate(225deg);
 }
 
+.proceedings {
+    display: grid;
+    grid-template-columns: 1.25em auto 1fr;
+    align-items: baseline;
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+.proceedings [aria-hidden] {
+    font-style: normal;
+}
+
+.proceedings .venue::before {
+    content: "·";
+    margin: 0 0.35em;
+}
+
+.proceedings a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+    .proceedings {
+        grid-template-columns: 1.25em 1fr;
+    }
+
+    .proceedings .venue {
+        grid-column: 2;
+        margin-top: 2px;
+    }
+
+    .proceedings .venue::before {
+        content: none;
+    }
+
+    .proceedings a {
+        display: inline-block;
+        padding: 4px 0;
+    }
+}
+
 .papers p[id], .papers pre {
     margin: 6px 0 12px;
     padding: 14px 16px;
