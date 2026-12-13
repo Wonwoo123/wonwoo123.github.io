@@ -8,6 +8,7 @@ clean_html = """<!DOCTYPE html>
     <link rel="icon" type="image/png" href="./Images/favicon.png">    
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="./main.css" rel="stylesheet" type="text/css">
+    <script defer src="./research.js"></script>
     <script defer src="./bibtex.js"></script>
     <script>
     function togglePanel(id) {

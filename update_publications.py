@@ -1,5 +1,8 @@
 import os
 import re
+from html import escape
+from html.parser import HTMLParser
+
 import requests
 
 # --- YOUR CO-AUTHOR ROLODEX ---
@@ -28,6 +31,62 @@ RELATED_PROCEEDINGS = {
     ),
     "2405.13302": "COMPLEX NETWORKS 2026 (to appear)",
 }
+
+# arXiv ID -> (research area, matching section ID in talks.html).
+# Unclassified papers remain available under All and Other.
+PAPERS = {
+    "2508.04396": ("Cluster Algebras", "unimodality"),
+    "2405.13302": ("Network Science", None),
+    "2612.08006": ("Finance", None),
+    "2512.05463": ("TDA", None),
+    "2606.21923": ("Cluster Algebras", None),
+    "2605.04982": ("Cluster Algebras", "punctured-orbifolds"),
+    "2409.04957": ("Cluster Algebras", "punctured-surfaces"),
+}
+JOURNAL_DOIS = {"10.1016/j.ejc.2026.104392": "2508.04396"}
+AREA_TAGS = {area.casefold(): area for area, _ in PAPERS.values()}
+AREA_TAGS["topological data analysis"] = "TDA"
+
+
+def paper_identifier(arxiv_num, doi, url):
+    if arxiv_num:
+        return arxiv_num
+    match = re.search(
+        r'(?:10\.48550/arxiv\.|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5})(?:v\d+)?\b',
+        f'{doi} {url}', re.I
+    )
+    return match.group(1) if match else JOURNAL_DOIS.get(doi.lower())
+
+
+class TalkIndex(HTMLParser):
+    """Read counts and resources from Talks instead of duplicating them here."""
+    def __init__(self):
+        super().__init__()
+        self.sections = {}
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section" and "id" in attrs:
+            self.current = {"count": 0, "links": []}
+            self.sections[attrs["id"]] = self.current
+        if self.current is None:
+            return
+        if tag == "time":
+            self.current["count"] += 1
+        if tag == "a" and attrs.get("class") in ("notes", "recording"):
+            label = "Notes" if attrs["class"] == "notes" else "YouTube"
+            self.current["links"].append((label, attrs["href"]))
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self.current = None
+
+
+talks = TalkIndex()
+with open("talks.html", encoding="utf-8") as f:
+    talks.feed(f.read())
+
 
 # Helper function to cleanly strip any field from a BibTeX string
 def strip_bibtex_field(bibtex_str, field_name):
@@ -121,6 +180,13 @@ for index, item in enumerate(items):
 
     doi = data.get("DOI", "")
     paper_url = data.get("url", "")
+    identifier = paper_identifier(arxiv_num, doi, paper_url)
+    area, talk_id = PAPERS.get(identifier, (None, None))
+    if not area:
+        # New papers can be classified with a matching Zotero tag.
+        tags = (t["tag"].strip().casefold() for t in data.get("tags", []))
+        area = next((AREA_TAGS[t] for t in tags if t in AREA_TAGS), "Other")
+    anchor = f' id="{talk_id}"' if talk_id else ""
     
     title_link = ""
     if doi:
@@ -159,7 +225,7 @@ for index, item in enumerate(items):
         title = f'<a href="{title_link}" target="_blank" rel="noopener noreferrer">{title}</a>'
 
     item = [
-        '<li>',
+        f'<li{anchor} data-area="{area}">',
         f'    <span class="paper-year">{year}</span>',
         '    <div>',
         f'        <h3>{title}</h3>',
@@ -181,18 +247,24 @@ for index, item in enumerate(items):
         item.extend(f'            {action}' for action in actions)
         item.append('        </div>')
 
-    proceedings_id = arxiv_num
-    if not proceedings_id:
-        match = re.search(
-            r'(?:10\.48550/arxiv\.|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5})(?:v\d+)?\b',
-            f'{doi} {paper_url}', re.I
-        )
-        if match:
-            proceedings_id = match.group(1)
-    if proceedings_id in RELATED_PROCEEDINGS:
+    if identifier in RELATED_PROCEEDINGS:
         item.append(
             '        <p class="proceedings"><span aria-hidden="true">↳</span> '
-            f'Related proceedings <span class="venue">{RELATED_PROCEEDINGS[proceedings_id]}</span></p>'
+            f'Related proceedings <span class="venue">{RELATED_PROCEEDINGS[identifier]}</span></p>'
+        )
+
+    if talk_id:
+        talk = talks.sections[talk_id]
+        count = talk["count"]
+        label = "presentation" if count == 1 else "presentations"
+        links = [f'<a href="talks.html#{talk_id}">{count} {label}</a>']
+        links.extend(
+            f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
+            for name, url in talk["links"]
+        )
+        item.append(
+            '        <p class="related-talks"><span aria-hidden="true">↳</span> '
+            f'Related talks <span class="venue">{" · ".join(links)}</span></p>'
         )
 
     if abstract:
