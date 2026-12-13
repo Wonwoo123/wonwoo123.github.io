@@ -4,7 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="./theme.js"></script>
-    <title>Wonwoo Kang - Home</title>
+    <script defer src="./email.js"></script>
+    <title>Wonwoo Kang | Mathematician at ICMS-Sofia</title>
+    <meta name="description" content="Wonwoo Kang is a postdoctoral researcher at ICMS-Sofia working on cluster algebras, topological data analysis, network science, and quantitative finance.">
+    <link rel="canonical" href="https://wonwoo123.github.io/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://wonwoo123.github.io/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Wonwoo Kang",
+            "url": "https://wonwoo123.github.io/",
+            "jobTitle": "Postdoctoral researcher in mathematics",
+            "affiliation": {
+                "@type": "Organization",
+                "name": "International Center for Mathematical Sciences – Sofia",
+                "url": "https://icms.bg/"
+            },
+            "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Illinois Urbana-Champaign"
+            },
+            "knowsAbout": ["Cluster algebras", "Topological data analysis", "Network science", "Quantitative finance"],
+            "sameAs": [
+                "https://scholar.google.com/citations?user=E0xMh8AAAAAJ",
+                "https://www.linkedin.com/in/wonwoo-kang-31270a152/",
+                "https://github.com/Wonwoo123"
+            ]
+        }
+    }
+    </script>
     <link rel="icon" type="image/png" href="./Images/favicon.png">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,7 +56,7 @@
                 <li><a href="research.html">Research</a></li>
                 <li><a href="talks.html">Talks</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
-                <li><a href="CV.pdf">CV</a></li>
+                <li><a href="CV.pdf" aria-label="CV (PDF)">CV <small>PDF</small></a></li>
             </ul>
         </nav>
 
@@ -34,16 +65,18 @@
                 <h2>About Me</h2>
                 <div class="bio">
                     <p class="lead">
-                        I’m a postdoctoral researcher in mathematics at the
-                        <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer">International Center for Mathematical Sciences – Sofia (ICMS-Sofia)</a>.
+                        I’m a postdoctoral researcher in mathematics at
+                        <a href="https://icms.bg/" target="_blank" rel="noopener noreferrer" title="International Center for Mathematical Sciences – Sofia">ICMS–Sofia</a>.
                     </p>
-                    <p>
-                        I study <strong>cluster algebras</strong>, <strong>topological data analysis (TDA)</strong>,
-                        and <strong>quantitative finance</strong>.
+                    <p class="interests">
+                        I study how curves on surfaces encode identities in <a href="research.html?area=cluster-algebras">cluster&nbsp;algebras</a>.
+                        I also work on <a href="research.html?area=tda">topological data analysis</a>,
+                        <a href="research.html?area=network-science">network&nbsp;science</a>, and
+                        <a href="research.html?area=finance">quantitative&nbsp;finance</a>.
                     </p>
                     <p>
                         I earned my Ph.D. at the <a href="https://math.illinois.edu/" target="_blank" rel="noopener noreferrer">University of Illinois Urbana-Champaign</a>,
-                        where my advisor was Professor <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat Kedem</a>.
+                        where <a href="https://math.illinois.edu/directory/profile/rinat" target="_blank" rel="noopener noreferrer">Rinat&nbsp;Kedem</a> was my advisor.
                     </p>
                 </div>
                 <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
@@ -77,14 +110,17 @@
                 <h2>Contact</h2>
                 <dl>
                     <dt>Email</dt>
-                    <dd>wonk at math dot bas dot bg</dd>
+                    <dd class="email">
+                        <a href="mailto:wonk@math.bas.bg">wonk@math.bas.bg</a>
+                        <button type="button" hidden>Copy email</button>
+                        <span role="status"></span>
+                    </dd>
                     <dt>Office</dt>
                     <dd>Room 316, Institute of Mathematics and Informatics</dd>
                     <dt>Mailing Address</dt>
                     <dd>Geo Milev, ul. "Akad. Georgi Bonchev" 8, 1113 Sofia, Bulgaria</dd>
                 </dl>
                 <div class="profile-links">
-                    <a href="mailto:wonk@math.bas.bg"><i class="fas fa-envelope" aria-hidden="true"></i>Email me</a>
                     <a href="https://scholar.google.com/citations?user=E0xMh8AAAAAJ" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
                     <a href="https://www.linkedin.com/in/wonwoo-kang-31270a152/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
                     <a href="https://github.com/Wonwoo123" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
