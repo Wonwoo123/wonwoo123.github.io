@@ -36,7 +36,7 @@ RELATED_PROCEEDINGS = {
 # Unclassified papers remain available under All and Other.
 PAPERS = {
     "2508.04396": ("Cluster Algebras", "unimodality"),
-    "2405.13302": ("Network Science", None),
+    "2405.13302": ("Network Science", "transport-free-bounds"),
     "2612.08006": ("Finance", None),
     "2512.05463": ("TDA", None),
     "2606.21923": ("Cluster Algebras", None),
@@ -256,6 +256,7 @@ for index, item in enumerate(items):
     if talk_id:
         talk = talks.sections[talk_id]
         count = talk["count"]
+        heading = "Related talk" if count == 1 else "Related talks"
         label = "presentation" if count == 1 else "presentations"
         links = [f'<a href="talks.html#{talk_id}">{count} {label}</a>']
         links.extend(
@@ -264,7 +265,7 @@ for index, item in enumerate(items):
         )
         item.append(
             '        <p class="related-talks"><span aria-hidden="true">↳</span> '
-            f'Related talks <span class="venue">{" · ".join(links)}</span></p>'
+            f'{heading} <span class="venue">{" · ".join(links)}</span></p>'
         )
 
     if abstract:
