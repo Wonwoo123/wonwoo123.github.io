@@ -266,13 +266,73 @@ main a:hover {
     font-weight: 500;
 }
 
-.bio p:last-child {
+.bio .education, .bio .personal {
     color: var(--muted);
 }
 
-.bio p:last-child a {
+.bio .education a {
     color: var(--secondary-link);
     text-decoration-color: var(--rule);
+}
+
+.bio .personal {
+    text-wrap: balance;
+}
+
+.photo-link {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-block: -0.3rem;
+    vertical-align: middle;
+    border-radius: 6px;
+}
+
+.photo-link:hover {
+    background: var(--accent-bg);
+}
+
+#photo-viewer {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: calc(100vw - 2rem);
+    max-height: none;
+}
+
+#photo-viewer::backdrop {
+    background: rgb(7 15 24 / 88%);
+}
+
+#photo-viewer button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    outline-color: white;
+    outline-offset: -3px;
+    border-radius: 6px;
+}
+
+#photo-viewer button span {
+    font-size: 1.5rem;
+}
+
+#photo-viewer img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    border-radius: 6px;
 }
 
 .home p a:hover {
