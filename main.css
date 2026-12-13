@@ -428,6 +428,17 @@ main a:hover {
 }
 
 /* --- Research --- */
+.research-overview {
+    margin-bottom: 20px;
+}
+
+.research-overview p {
+    max-width: 76ch;
+    margin: 0.875rem 0 0;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
 .area-filters {
     display: flex;
     flex-wrap: wrap;
