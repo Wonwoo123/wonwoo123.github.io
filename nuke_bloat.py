@@ -51,6 +51,19 @@ clean_html = """<!DOCTYPE html>
         </nav>
 
         <main id="main" class="papers">
+            <section class="research-overview">
+                <h2>Research</h2>
+                <p>
+                    My research primarily focuses on the combinatorial and geometric aspects of cluster algebras,
+                    particularly those arising from surfaces and orbifolds. I am interested in how geometric
+                    configurations of curves give rise to algebraic identities and combinatorial structures.
+                </p>
+                <p>
+                    I also work on topological data analysis, network science, and quantitative finance,
+                    exploring applications of mathematical methods to complex data and dynamical systems.
+                </p>
+            </section>
+
             <h2>Published Papers</h2>
             <ol reversed>
                 <!-- zotero-sync-published -->
