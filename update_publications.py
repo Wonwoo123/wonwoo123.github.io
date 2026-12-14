@@ -20,6 +20,9 @@ COAUTHOR_LINKS = {
     "Heehyun Park": "https://sites.google.com/view/heehyunpark/home",
     "Inkee Jung" : "https://inkeej.github.io/",
     "Yucong Lei": "https://www.linkedin.com/in/yucong-lei-508a9b421",
+    "Jinu Jeong": "https://jinujeong.com/",
+    "Sungwoo Nam": "https://www.linkedin.com/in/sungwoo-nam-a69551141/",
+    "Jungsoo Park": "https://www.linkedin.com/in/jungsoo-ben-park-06a831270/",
     # "Another Author": "https://their-website.com",
 }
 
