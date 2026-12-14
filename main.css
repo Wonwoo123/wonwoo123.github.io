@@ -672,97 +672,6 @@ a:hover {
     }
 }
 
-/* Links to papers and to the current illustration. */
-.papers .share-link,
-:is(#pentagon-puzzle, #skein-demo, #snake-graphs, #unimodality-demo) form button.share-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    gap: 6px;
-    width: auto;
-    min-width: 6.4rem;
-    height: 36px;
-    margin: 0 0 0 auto;
-    padding: 0 8px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--secondary-link);
-    font-family: inherit;
-    font-size: 0.875rem;
-    font-weight: 550;
-    line-height: 1.2;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.papers .share-link:hover,
-:is(#pentagon-puzzle, #skein-demo, #snake-graphs, #unimodality-demo) form button.share-link:hover {
-    color: var(--link);
-    background: var(--accent-bg);
-}
-
-.share-link svg path, #skein-demo .share-link svg path {
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
-}
-
-.manual-copy {
-    width: min(24rem, 76vw);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    background: var(--page);
-    color: var(--heading);
-    font-weight: 600;
-}
-
-.manual-copy::backdrop { background: rgb(7 20 38 / 55%); }
-
-.manual-copy input, .manual-copy button {
-    padding: 8px;
-    border: 1px solid var(--rule);
-    border-radius: 5px;
-    font: inherit;
-}
-
-.manual-copy input {
-    box-sizing: border-box;
-    width: 100%;
-    background: var(--panel);
-    color: var(--text);
-    font-weight: 400;
-    margin-block: 10px 16px;
-}
-
-.manual-copy button {
-    display: block;
-    margin-left: auto;
-    padding-inline: 16px;
-    background: var(--link);
-    color: var(--page);
-    cursor: pointer;
-}
-
-@media (max-width: 375px), (min-width: 541px) and (max-height: 550px) {
-    :is(#pentagon-puzzle, #skein-demo, #snake-graphs, #unimodality-demo) form button.share-link {
-        min-width: 40px;
-        height: 40px;
-    }
-
-    dialog .share-link svg { width: 20px; height: 20px; }
-    dialog .share-link span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-}
-
 /* --- Research --- */
 .research-overview {
     margin-bottom: 20px;
@@ -867,7 +776,6 @@ a:hover {
 }
 
 .paper-files { display: contents; }
-.paper-actions .share-link { order: 1; }
 
 .paper-pdf::before {
     content: "";
@@ -1036,12 +944,6 @@ a:hover {
         align-items: center;
         gap: 0 8px;
         width: 100%;
-    }
-
-    .paper-actions .share-link {
-        order: 0;
-        padding-inline: 3px;
-        min-width: 5.75rem;
     }
 }
 

@@ -424,16 +424,6 @@
     document.querySelector('.snake-count').after(link);
 
     shareLinks.illustration(dialog, trigger, {
-        state() {
-            const { example, arc } = examples[select.value];
-            const comparison = [...pairs.children].findIndex(b => b.getAttribute('aria-pressed') === 'true');
-            return {
-                ...(fence.cuts.length ? { notches: fence.cuts.length } : { sides: example.vertices.length, arc }),
-                matching: fence.masks.indexOf(current) + 1,
-                principal: principal.checked,
-                comparison: comparison < 0 ? null : comparison + 1
-            };
-        },
         restore(params) {
             const index = examples.findIndex(({ example, arc }) =>
                 String(example.vertices.length) === params.get('sides') && arc === params.get('arc'));

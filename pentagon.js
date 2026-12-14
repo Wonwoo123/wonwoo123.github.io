@@ -49,7 +49,7 @@
         newEdges[slot] = replacement;
         newWeights[slot] = (1 + y) / x;
         history.push({
-            slot, node: next, edges: newEdges, weights: newWeights, matrix: mutate(matrix, slot),
+            node: next, edges: newEdges, weights: newWeights, matrix: mutate(matrix, slot),
             calculation: `${edges[slot]} → ${replacement}    (1 + ${y}) / ${x} = ${newWeights[slot]}`
         });
     }
@@ -218,9 +218,6 @@
     trigger.title = 'Open the pentagon puzzle';
     trigger.addEventListener('click', () => puzzle.showModal());
     shareLinks.illustration(puzzle, trigger, {
-        state() {
-            return { flips: history.slice(1).map(step => step.slot).join(''), principal: coefficients.checked };
-        },
         restore(params) {
             // Replay the two button choices so Undo and the exchange matrix agree.
             const flips = params.get('flips') || '';
