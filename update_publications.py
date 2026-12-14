@@ -1,5 +1,7 @@
 import os
 import re
+import xml.etree.ElementTree as ET
+from datetime import date
 from html import escape
 from html.parser import HTMLParser
 
@@ -47,6 +49,17 @@ JOURNAL_DOIS = {"10.1016/j.ejc.2026.104392": "2508.04396"}
 AREA_TAGS = {area.casefold(): area for area, _ in PAPERS.values()}
 AREA_TAGS["topological data analysis"] = "TDA"
 
+# Verified v1 submission dates. The identifier month can differ from the
+# submission month, and Zotero's date can reflect a much later revision.
+FIRST_SUBMISSIONS = {
+    "2612.08006": "2026-09-05",
+    "2606.21923": "2026-06-20",
+    "2605.04982": "2026-05-06",
+    "2512.05463": "2025-12-05",
+    "2409.04957": "2024-09-08",
+    "2405.13302": "2024-05-22",
+}
+
 
 def paper_identifier(arxiv_num, doi, url):
     if arxiv_num:
@@ -56,6 +69,31 @@ def paper_identifier(arxiv_num, doi, url):
         f'{doi} {url}', re.I
     )
     return match.group(1) if match else JOURNAL_DOIS.get(doi.lower())
+
+
+def submission_dates(identifiers):
+    """Look up new preprints in one request. Atom 'published' is the v1 date."""
+    dates = FIRST_SUBMISSIONS.copy()
+    missing = sorted(set(identifiers) - dates.keys())
+    if not missing:
+        return dates
+
+    response = requests.get(
+        "https://export.arxiv.org/api/query",
+        params={"id_list": ",".join(missing), "max_results": len(missing)},
+        timeout=20,
+    )
+    response.raise_for_status()
+    for entry in ET.fromstring(response.content).findall("{*}entry"):
+        identifier = paper_identifier("", "", entry.findtext("{*}id", ""))
+        if identifier in missing:
+            submitted = entry.findtext("{*}published", "")[:10]
+            dates[identifier] = date.fromisoformat(submitted).isoformat()
+    # Stop the sync before publishing incorrect years on an incomplete feed.
+    unresolved = set(missing) - dates.keys()
+    if unresolved:
+        raise ValueError(f"Missing arXiv submission dates for {sorted(unresolved)}")
+    return dates
 
 
 class TalkIndex(HTMLParser):
@@ -113,6 +151,13 @@ def strip_bibtex_field(bibtex_str, field_name):
         return bibtex_str[:start] + bibtex_str[end+1:]
     return bibtex_str
 
+
+def render_paper(lines, year):
+    opening, *body = lines
+    year_line = f'    <span class="paper-year">{year}</span>'
+    return "".join(f"                {line}\n" for line in (opening, year_line, *body))
+
+
 ZOTERO_USER_ID = os.environ.get("ZOTERO_USER_ID")
 ZOTERO_API_KEY = os.environ.get("ZOTERO_API_KEY")
 ZOTERO_COLLECTION_ID = os.environ.get("ZOTERO_COLLECTION_ID")
@@ -123,7 +168,7 @@ response = requests.get(url, headers=headers)
 items = response.json()
 
 published_html = ""
-preprint_html = ""
+preprints = []
 
 for index, item in enumerate(items):
     data = item.get("data", {})
@@ -172,7 +217,7 @@ for index, item in enumerate(items):
             authors_str = f"(with {', '.join(author_names[:-1])}, and {author_names[-1]})"
     # -----------------------------
     extra_field = data.get("extra", "")
-    arxiv_match = re.search(r"arXiv:\s*([\d\.]+)", extra_field, re.IGNORECASE)
+    arxiv_match = re.search(r"arXiv:\s*(\d{4}\.\d{4,5})(?:v\d+)?\b", extra_field, re.IGNORECASE)
     arxiv_num = arxiv_match.group(1) if arxiv_match else ""
     
     pub_title = data.get('publicationTitle', '').strip()
@@ -226,7 +271,6 @@ for index, item in enumerate(items):
 
     item = [
         f'<li{anchor} data-area="{area}">',
-        f'    <span class="paper-year">{year}</span>',
         '    <div>',
         f'        <h3>{title}</h3>',
     ]
@@ -273,12 +317,18 @@ for index, item in enumerate(items):
     if clean_bibtex:
         item.append(f'        <pre id="bibtex_{paper_id}" hidden><code>{clean_bibtex.strip()}</code></pre>')
     item.extend(['    </div>', '</li>'])
-    item_html = "".join(f"                {line}\n" for line in item)
-
     if is_preprint:
-        preprint_html += item_html
+        preprints.append((identifier, year, item))
     else:
-        published_html += item_html
+        published_html += render_paper(item, year)
+
+# Sort after assigning the Zotero panel IDs. Keep journal and BibTeX dates intact.
+dates = submission_dates(identifier for identifier, _, _ in preprints if identifier)
+preprints.sort(key=lambda row: dates.get(row[0], row[1]), reverse=True)
+preprint_html = "".join(
+    render_paper(lines, dates[identifier][:4] if identifier else year)
+    for identifier, year, lines in preprints
+)
 
 with open("research.html", "r", encoding="utf-8") as f:
     file_data = f.read()
