@@ -6,10 +6,13 @@
     // The sign selects the direction in which the two strands separate.
     const crossing = [
         { position: 0, arcs: ['AC', 'BD'], title: 'Crossing',
+            principal: 'AC is the initial diagonal inside the dashed quadrilateral. Flipping AC replaces it with BD.',
             description: 'In this disk, AC and BD cross once. The product of their weights equals the sum of the two smoothing terms.' },
         { position: 1, arcs: ['AB', 'CD'], title: 'First smoothing',
+            principal: 'AB and CD are the clockwise neighbors of AC. Their product has coefficient 1.',
             description: 'Connect A to B and C to D. The two arc weights multiply to give the first term on the right.' },
         { position: -1, arcs: ['AD', 'BC'], title: 'Second smoothing',
+            principal: 'AD and BC are the counterclockwise neighbors of AC. Their product carries the coefficient for AC.',
             description: 'Connect A to D and B to C. The two arc weights multiply to give the second term on the right.' }
     ];
     // Section 4.1, Proposition 3(2). From A to C the lower route is CCW.
@@ -32,6 +35,16 @@
         return `M${start} L${inner(start)} Q0,0 ${inner(end)} L${end}`;
     }
 
+    // Additional boundary marks make all four sides of ABCD internal arcs.
+    // In the two triangles incident to AC, the CCW neighbors are BC and AD (§3.3).
+    const crossingTriangulation = `
+        <g class="skein-triangulation">
+            <circle cy="-113.14" r="3"/><circle cx="113.14" r="3"/>
+            <circle cy="113.14" r="3"/><circle cx="-113.14" r="3"/>
+            <polygon points="${Object.values(points).join(' ')}"/>
+            <line x1="-80" y1="-80" x2="80" y2="80"/>
+        </g>`;
+
     function diagram(term, large = false) {
         const size = large ? 120 : 100;
         const disk = large ? '<circle class="skein-disk" r="113.14"/>' : '';
@@ -42,17 +55,8 @@
             return `<circle cx="${x}" cy="${y}" r="${large ? 4 : 11}"/>${label}`;
         }).join('');
         return `<svg viewBox="-${size} -${size} ${2 * size} ${2 * size}" aria-hidden="true">
-            ${disk}${curves}${ends}
+            ${disk}${large ? crossingTriangulation : ''}${curves}${ends}
         </svg>`;
-    }
-
-    function product(term, i) {
-        const [a, b] = term.arcs;
-        return `${['', '=', '+'][i]}
-            <button type="button" aria-label="${term.title}, x sub ${a} times x sub ${b}">
-                ${diagram(term)}
-                <span><var>x<sub>${a}</sub></var> <var>x<sub>${b}</sub></var></span>
-            </button>`;
     }
 
     // A once-punctured quadrilateral. The bow tie belongs to the p end of pA.
@@ -99,14 +103,17 @@
         </svg>`;
     }
 
-    function punctureTerm(term, i) {
-        const expressions = [
+    function equationTerm(term, i) {
+        const tagged = terms === puncture;
+        const icon = tagged ? punctureIcon(term.position) : diagram(term);
+        const expression = tagged ? [
             '<var>x<sub>γ₁<sup>(p)</sup></sub></var> <var>x<sub>γ₂</sub></var>',
             '<var>x<sub>γ₃</sub></var>',
-            '<var class="skein-coefficient">y<sub>pD</sub></var> <var>x<sub>γ₄</sub></var>'
-        ];
+            '<var>x<sub>γ₄</sub></var>'
+        ][i] : term.arcs.map(arc => `<var>x<sub>${arc}</sub></var>`).join(' ');
+        const factor = i === 2 ? `<var class="skein-coefficient">y<sub>${tagged ? 'pD' : 'AC'}</sub></var> ` : '';
         return `${['', '=', '+'][i]}
-            <button type="button">${punctureIcon(term.position)}<span>${expressions[i]}</span></button>`;
+            <button type="button">${icon}<span>${factor}${expression}</span></button>`;
     }
 
     dialog.id = 'skein-demo';
@@ -139,12 +146,14 @@
         <details></details>`;
 
     const crossingNote = `
-            <summary>Why does the pentagon flip work?</summary>
-            <p>Write <var>x<sub>AC</sub></var> for the weight of arc AC. In the
-            <a href="index.html#pentagon-puzzle">pentagon puzzle</a>, AB, BC and CD have weight 1.
-            If AD has weight <var>y</var>, the first smoothing contributes 1 and the second contributes <var>y</var>.
-            So if AC has weight <var>x</var>, flipping it to BD gives a new weight of
-            <span>(1 + <var>y</var>) / <var>x</var></span>.</p>`;
+        <summary></summary>
+        <p class="skein-principal-note">The four extra marked points make AB, BC, CD and AD internal arcs.
+        In each triangle, move counterclockwise from AC to the next side. This picks out BC and AD,
+        so <var class="skein-spoke">y<sub>AC</sub></var> multiplies their product.</p>
+        <p>In the <a href="index.html#pentagon-puzzle">pentagon puzzle</a>, all coefficients are 1.
+        AB, BC and CD also have weight 1. If AD has weight <var>y</var>, the two smoothings contribute
+        1 and <var>y</var>. Flipping AC of weight <var>x</var> to BD gives a new weight of
+        <span>(1 + <var>y</var>) / <var>x</var></span>.</p>`;
     const punctureNote = `
         <summary>Which coefficient appears?</summary>
         <p>With all coefficients set to 1, the product of the two tagged arc variables is the sum of the two resolved arc variables.</p>
@@ -190,7 +199,7 @@
     function highlight(term) {
         buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(terms[i] === term)));
         caption.querySelector('h3').textContent = term.title;
-        caption.querySelector('p').textContent = term.description;
+        caption.querySelector('p').textContent = coefficients.checked && term.principal ? term.principal : term.description;
     }
 
     function select(term) {
@@ -213,11 +222,19 @@
     function setCoefficients() {
         const enabled = coefficients.checked;
         dialog.classList.toggle('with-coefficients', enabled);
-        const factor = enabled ? 'y sub p D times ' : '';
-        equation.setAttribute('aria-label', `x for notched gamma one times x for plain gamma two equals x for gamma three plus ${factor}x for gamma four`);
-        buttons[0].setAttribute('aria-label', 'Incompatible tags, x for gamma one notched at p times x for plain gamma two');
-        buttons[1].setAttribute('aria-label', 'Counterclockwise, x for gamma three');
-        buttons[2].setAttribute('aria-label', `Clockwise, ${factor}x for gamma four`);
+        const tagged = terms === puncture;
+        const labels = tagged ? [
+            'x for gamma one notched at p times x for plain gamma two',
+            'x for gamma three',
+            'x for gamma four'
+        ] : crossing.map(({ arcs }) => arcs.map(arc => 'x sub ' + arc).join(' times '));
+        if (enabled) labels[2] = `y sub ${tagged ? 'p D' : 'A C'} times ${labels[2]}`;
+        equation.setAttribute('aria-label', `${labels[0]} equals ${labels[1]} plus ${labels[2]}`);
+        buttons.forEach((button, i) => button.setAttribute('aria-label', `${terms[i].title}, ${labels[i]}`));
+        if (!tagged) {
+            dialog.querySelector('summary').textContent = enabled
+                ? 'Which smoothing gets the coefficient?' : 'Why does the pentagon flip work?';
+        }
     }
 
     let drag;
@@ -236,21 +253,22 @@
             ? 'Cycle through the tagged arcs and the two resolutions around p'
             : 'Cycle through the crossing and both smoothings');
         board.innerHTML = tagged ? punctureDisk() : diagram(terms[0], true);
-        dialog.querySelector('.skein-option').hidden = !tagged;
-        equation.innerHTML = terms.map(tagged ? punctureTerm : product).join('');
+        equation.innerHTML = terms.map(equationTerm).join('');
         buttons = equation.querySelectorAll('button');
         buttons.forEach((button, i) => button.addEventListener('click', () => select(terms[i])));
-        if (tagged) setCoefficients();
-        else equation.setAttribute('aria-label', 'The product for the crossing equals the sum of the products for the two smoothings');
         const details = dialog.querySelector('details');
         details.open = false;
         details.innerHTML = tagged ? punctureNote : crossingNote;
+        setCoefficients();
         select(terms[0]);
     }
 
     cases[0].addEventListener('click', () => showCase(crossing));
     cases[1].addEventListener('click', () => showCase(puncture));
-    coefficients.addEventListener('change', setCoefficients);
+    coefficients.addEventListener('change', () => {
+        setCoefficients();
+        highlight(drag?.preview || active);
+    });
     board.addEventListener('pointerdown', event => {
         if (!event.isPrimary || event.button !== 0) return;
         board.setPointerCapture(event.pointerId);

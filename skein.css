@@ -192,7 +192,8 @@ html:has(#skein-demo[open]) {
     fill: var(--second-arc);
 }
 
-#skein-demo .skein-triangulation path {
+#skein-demo .skein-triangulation :is(path, polygon) {
+    fill: none;
     stroke: var(--muted);
     opacity: 0.65;
 }
@@ -207,11 +208,11 @@ html:has(#skein-demo[open]) {
     stroke-width: 2.5;
 }
 
-#skein-demo:not(.with-coefficients) :is(.skein-triangulation, .skein-coefficient) {
+#skein-demo:not(.with-coefficients) :is(.skein-triangulation, .skein-coefficient, .skein-principal-note) {
     display: none;
 }
 
-.skein-option:not([hidden]) {
+.skein-option {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -268,7 +269,7 @@ html:has(#skein-demo[open]) {
     gap: 12px;
     border-radius: 10px;
     border: 1px solid var(--rule);
-    padding: 12px 0;
+    padding: 12px 10px;
     font: inherit;
     white-space: nowrap;
 }
@@ -292,7 +293,7 @@ html:has(#skein-demo[open]) {
     color: var(--link);
 }
 
-.skein-equation var + var {
+.skein-equation var + var:last-child {
     color: var(--second-arc);
 }
 
@@ -357,7 +358,7 @@ html:has(#skein-demo[open]) {
         min-height: 36px;
     }
 
-    .skein-option:not([hidden]) {
+    .skein-option {
         margin-top: 0;
     }
 
@@ -377,7 +378,7 @@ html:has(#skein-demo[open]) {
     #skein-demo .skein-equation button {
         flex-direction: column;
         gap: 4px;
-        padding: 8px 0;
+        padding: 8px clamp(4px, 5vw - 12px, 10px);
     }
 
     .skein-equation svg {
