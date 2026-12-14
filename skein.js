@@ -150,10 +150,10 @@
         <p class="skein-principal-note">The four extra marked points make AB, BC, CD and AD internal arcs.
         In each triangle, move counterclockwise from AC to the next side. This picks out BC and AD,
         so <var class="skein-spoke">y<sub>AC</sub></var> multiplies their product.</p>
-        <p>In the <a href="index.html#pentagon-puzzle">pentagon puzzle</a>, all coefficients are 1.
-        AB, BC and CD also have weight 1. If AD has weight <var>y</var>, the two smoothings contribute
-        1 and <var>y</var>. Flipping AC of weight <var>x</var> to BD gives a new weight of
-        <span>(1 + <var>y</var>) / <var>x</var></span>.</p>`;
+        <p>To get the numerical weights in the <a href="index.html#pentagon-puzzle">pentagon puzzle</a>, set all coefficients to 1.
+        AB, BC and CD also have weight 1. If AD has weight <var>w</var>, the two smoothings contribute
+        1 and <var>w</var>. Flipping AC of weight <var>x</var> to BD gives a new weight of
+        <span>(1 + <var>w</var>) / <var>x</var></span>.</p>`;
     const punctureNote = `
         <summary>Which coefficient appears?</summary>
         <p>With all coefficients set to 1, the product of the two tagged arc variables is the sum of the two resolved arc variables.</p>

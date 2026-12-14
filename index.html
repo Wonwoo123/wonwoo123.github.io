@@ -166,14 +166,26 @@
 
         <div class="puzzle-tools">
             <p id="puzzle-status" role="status" aria-atomic="true"></p>
+            <label class="puzzle-option">
+                <input type="checkbox" id="puzzle-coefficients" autocomplete="off" aria-controls="puzzle-exchanges"> Show principal coefficients
+            </label>
             <div class="puzzle-actions">
                 <button type="button" id="puzzle-undo">Undo</button>
                 <button type="button" id="puzzle-reset">Reset</button>
             </div>
         </div>
+        <table id="puzzle-exchanges" aria-label="Current coefficients and flip relations" hidden>
+            <thead>
+                <tr><th scope="col">Flip</th><th scope="col">Coefficient</th><th scope="col">Exchange relation</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
         <details class="puzzle-math">
             <summary>How do the weights change?</summary>
-            <p>Each outer edge has weight 1. If you flip a diagonal of weight <var>x</var> and keep one of weight <var>y</var>, the new diagonal has weight <span class="exchange-rule">(1 + <var>y</var>) / <var>x</var></span>.</p>
+            <p class="puzzle-principal-note" hidden>AC and AD start with coefficients <var>y<sub>AC</sub></var> and <var>y<sub>AD</sub></var>. When you flip a starting diagonal, a dashed line marks its original position.</p>
+            <p class="puzzle-principal-note" hidden>Each flip inverts the coefficient on that diagonal and can change the other coefficient too. In the exchange relation, the numerator multiplies one smoothing term and the denominator multiplies the other.</p>
+            <p class="puzzle-principal-note" hidden>To get the numbers on the board, set both starting weights and both principal coefficients to 1.</p>
+            <p>Each outer edge has weight 1. With coefficients set to 1, flipping a diagonal of weight <var>x</var> while keeping one of weight <var>w</var> gives a new weight of <span class="exchange-rule">(1 + <var>w</var>) / <var>x</var></span>.</p>
             <p class="exchange-example"></p>
             <p><a href="research.html#skein-demo">Explore the skein relation behind this flip</a></p>
         </details>
