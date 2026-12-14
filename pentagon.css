@@ -1,0 +1,407 @@
+/* The profile illustration stays in place even if scripting is unavailable. */
+.puzzle-trigger {
+    position: relative;
+    color: var(--link);
+}
+
+.puzzle-trigger:enabled {
+    cursor: pointer;
+}
+
+.puzzle-expand {
+    position: absolute;
+    right: 3%;
+    bottom: 3%;
+    width: clamp(14px, 10%, 18px);
+    padding: 3%;
+    color: var(--link);
+    background: var(--page);
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+}
+
+.puzzle-trigger:disabled .puzzle-expand {
+    display: none;
+}
+
+.puzzle-trigger:is(:hover, :focus-visible) .puzzle-expand {
+    background: var(--link);
+    border-color: var(--link);
+    color: var(--page);
+}
+
+/* Puzzle dialog */
+html:has(#pentagon-puzzle[open]) {
+    overflow: hidden;
+}
+
+#pentagon-puzzle {
+    box-sizing: border-box;
+    width: 43rem;
+    max-width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 0 clamp(16px, 4vw, 30px) 20px;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    color: var(--text);
+    background: var(--page);
+    box-shadow: 0 16px 70px rgb(4 14 29 / 25%);
+    overscroll-behavior: contain;
+    line-height: 1.5;
+}
+
+#pentagon-puzzle::backdrop {
+    background: rgb(7 20 38 / 55%);
+    backdrop-filter: blur(3px);
+}
+
+.puzzle-heading, .puzzle-tools, .puzzle-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.puzzle-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 16px 0 6px;
+    background: var(--page);
+}
+
+#puzzle-title {
+    font-size: clamp(1.25rem, 5vw, 1.85rem);
+    border: none;
+    padding: 0;
+}
+
+.puzzle-heading button {
+    width: 42px;
+    height: 42px;
+    margin-right: -8px;
+    flex-shrink: 0;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    font: 1.65rem/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+#puzzle-goal {
+    margin: 0;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+/* Each drawing scales with its own viewBox. */
+.puzzle-figures {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 16px 0;
+}
+
+.puzzle-board {
+    position: relative;
+    width: 52%;
+}
+
+.puzzle-board svg {
+    display: block;
+    width: 100%;
+}
+
+.puzzle-board polygon {
+    fill: var(--accent-bg);
+    stroke: var(--secondary-link);
+    stroke-width: 1.6;
+}
+
+.puzzle-board text, .puzzle-board circle {
+    fill: var(--heading);
+    font: italic 19px Georgia, serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.puzzle-diagonal {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    height: 44px;
+    transform: translate(-50%, -50%) rotate(var(--tilt));
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    color: var(--link);
+    touch-action: manipulation;
+}
+
+.puzzle-diagonal::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 3px;
+}
+
+.puzzle-diagonal span {
+    transform: rotate(calc(-1 * var(--tilt)));
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--link);
+    background: var(--page);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.puzzle-diagonal[aria-disabled="true"] {
+    cursor: default;
+}
+
+.puzzle-diagonal[aria-disabled="false"]:is(:hover, :focus-visible) span {
+    background: var(--link);
+    color: var(--page);
+}
+
+.puzzle-diagonal:focus-visible {
+    outline: none;
+}
+
+.puzzle-diagonal:focus-visible span {
+    outline: 2px solid var(--heading);
+    outline-offset: 3px;
+}
+
+.flip-graph {
+    width: 36%;
+    color: var(--muted);
+    stroke: currentColor;
+    stroke-width: 1.25;
+}
+
+.flip-graph text {
+    text-anchor: middle;
+    stroke: none;
+    fill: var(--muted);
+    font-size: 15px;
+    font-weight: 550;
+}
+
+.flip-graph circle, .flip-graph polygon {
+    fill: var(--page);
+}
+
+.flip-graph circle {
+    stroke: none;
+}
+
+.flip-graph .visited {
+    color: var(--link);
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.flip-graph .visited polygon {
+    fill: var(--accent-bg);
+}
+
+.flip-graph .current circle {
+    stroke: var(--link);
+    stroke-width: 2.5;
+}
+
+.puzzle-tools {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    border-block: 1px solid var(--line);
+}
+
+#puzzle-status {
+    font-size: 0.9375rem;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    text-wrap: balance;
+    margin: 0;
+}
+
+#puzzle-status.solved {
+    color: var(--link);
+    font-weight: 700;
+}
+
+.puzzle-actions button {
+    min-height: 38px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0 14px;
+    background: var(--page);
+    color: var(--secondary-link);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.puzzle-actions button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.puzzle-heading button:hover, .puzzle-actions button:enabled:hover {
+    background: var(--accent-bg);
+    color: var(--link);
+}
+
+.puzzle-math {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.puzzle-math summary {
+    padding: 14px 0 2px;
+    color: var(--link);
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.puzzle-math p {
+    margin: 10px 0 0;
+}
+
+.exchange-rule {
+    white-space: nowrap;
+}
+
+.exchange-example {
+    white-space: pre-wrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--heading);
+}
+
+@media (max-width: 550px) and (orientation: portrait) {
+    .puzzle-figures {
+        flex-direction: column;
+        margin: 10px 0;
+    }
+
+    .puzzle-board {
+        width: min(100%, clamp(208px, 31svh, 275px));
+    }
+
+    .flip-graph {
+        width: clamp(146px, 20svh, 178px);
+    }
+}
+
+@media (max-width: 550px), (max-height: 540px) {
+    #pentagon-puzzle {
+        padding-bottom: 12px;
+    }
+
+    .puzzle-heading {
+        padding: 6px 0 2px;
+    }
+
+    #puzzle-goal {
+        font-size: 0.9375rem;
+    }
+
+    .puzzle-board text {
+        font-size: 22px;
+    }
+
+    .flip-graph text {
+        font-size: 18px;
+    }
+
+    .puzzle-tools {
+        padding: 10px 0;
+    }
+
+    .puzzle-math summary {
+        padding-top: 10px;
+    }
+}
+
+@media (max-width: 450px) {
+    .puzzle-tools {
+        flex-direction: column;
+    }
+
+    #puzzle-status {
+        text-align: center;
+    }
+}
+
+/* Keep the board and controls together on short phone screens. */
+@media (max-width: 550px) and (max-height: 665px) and (orientation: portrait) {
+    #puzzle-goal, #puzzle-status {
+        line-height: 1.35;
+    }
+
+    .puzzle-figures {
+        margin: 4px 0;
+    }
+
+    .puzzle-board {
+        width: clamp(190px, 31svh, 208px);
+    }
+
+    .flip-graph {
+        width: clamp(130px, 22svh, 146px);
+    }
+
+    .puzzle-tools {
+        flex-flow: row nowrap;
+        padding: 6px 0;
+    }
+
+    .puzzle-actions button {
+        padding: 0 10px;
+    }
+
+    .puzzle-math summary {
+        padding-top: 6px;
+    }
+}
+
+@media (min-width: 540px) and (max-height: 540px) and (orientation: landscape) {
+    #pentagon-puzzle[open] {
+        display: grid;
+        grid-template-columns: 1fr 9.5rem;
+        column-gap: 12px;
+        padding-inline: 16px;
+    }
+
+    .puzzle-heading, #puzzle-goal, .puzzle-math {
+        grid-column: 1 / -1;
+    }
+
+    .puzzle-figures {
+        margin: 6px 0 0;
+    }
+
+    .puzzle-board {
+        width: clamp(188px, 100dvh - 180px, 58%);
+    }
+
+    .flip-graph {
+        width: min(40%, 44dvh);
+    }
+
+    .puzzle-tools {
+        flex-direction: column;
+        align-self: center;
+        text-align: center;
+    }
+}

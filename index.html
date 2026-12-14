@@ -6,6 +6,7 @@
     <script src="./theme.js"></script>
     <script defer src="./email.js"></script>
     <script defer src="./photo.js"></script>
+    <script defer src="./pentagon.js"></script>
     <title>Wonwoo Kang | Mathematician at ICMS-Sofia</title>
     <meta name="description" content="Wonwoo Kang is a postdoctoral researcher at ICMS-Sofia working on cluster algebras, topological data analysis, network science, and quantitative finance.">
     <link rel="canonical" href="https://wonwoo123.github.io/">
@@ -44,6 +45,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
     <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="pentagon.css">
 </head>
 <body class="homepage">
     <div class="site-header">
@@ -59,31 +61,38 @@
     </div>
 
     <header class="identity">
-        <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
-            <!-- Geodesic arcs in the Poincaré disk, repeated in three sectors. -->
-            <defs>
-                <g id="edge">
-                    <path d="M0 -100 A26.795 26.795 0 0 0 50 -86.603" />
-                    <path class="fine-arcs" d="M0 -100 A13.165 13.165 0 0 0 25.882 -96.593 A13.165 13.165 0 0 0 50 -86.603" stroke-width=".75" />
-                </g>
-                <g id="sector">
-                    <use href="#edge" />
-                    <use href="#edge" transform="rotate(30)" />
-                    <use href="#edge" transform="rotate(60)" />
-                    <use href="#edge" transform="rotate(90)" />
-                    <path class="inner-arc" d="M0 -100 A57.735 57.735 0 0 0 86.603 -50 A57.735 57.735 0 0 0 86.603 50" />
-                    <circle cx="86.603" cy="-50" r="2.6" />
-                </g>
-            </defs>
-            <circle class="disk" r="100" />
-            <use href="#sector" />
-            <use href="#sector" transform="rotate(120)" />
-            <use href="#sector" transform="rotate(240)" />
-            <path class="triangle" d="M0 -100 A173.205 173.205 0 0 0 86.603 50 A173.205 173.205 0 0 0 -86.603 50 A173.205 173.205 0 0 0 0 -100Z" />
-            <circle class="vertex" cy="-100" r="4" />
-            <circle class="vertex" cx="86.603" cy="50" r="4" />
-            <circle class="vertex" cx="-86.603" cy="50" r="4" />
-        </svg>
+        <button type="button" class="puzzle-trigger" aria-label="Open the pentagon puzzle"
+                aria-haspopup="dialog" aria-controls="pentagon-puzzle" disabled>
+            <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
+                <!-- Geodesic arcs in the Poincaré disk, repeated in three sectors. -->
+                <defs>
+                    <g id="edge">
+                        <path d="M0 -100 A26.795 26.795 0 0 0 50 -86.603" />
+                        <path class="fine-arcs" d="M0 -100 A13.165 13.165 0 0 0 25.882 -96.593 A13.165 13.165 0 0 0 50 -86.603" stroke-width=".75" />
+                    </g>
+                    <g id="sector">
+                        <use href="#edge" />
+                        <use href="#edge" transform="rotate(30)" />
+                        <use href="#edge" transform="rotate(60)" />
+                        <use href="#edge" transform="rotate(90)" />
+                        <path class="inner-arc" d="M0 -100 A57.735 57.735 0 0 0 86.603 -50 A57.735 57.735 0 0 0 86.603 50" />
+                        <circle cx="86.603" cy="-50" r="2.6" />
+                    </g>
+                </defs>
+                <circle class="disk" r="100" />
+                <use href="#sector" />
+                <use href="#sector" transform="rotate(120)" />
+                <use href="#sector" transform="rotate(240)" />
+                <path class="triangle" d="M0 -100 A173.205 173.205 0 0 0 86.603 50 A173.205 173.205 0 0 0 -86.603 50 A173.205 173.205 0 0 0 0 -100Z" />
+                <circle class="vertex" cy="-100" r="4" />
+                <circle class="vertex" cx="86.603" cy="50" r="4" />
+                <circle class="vertex" cx="-86.603" cy="50" r="4" />
+            </svg>
+            <svg class="puzzle-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/>
+            </svg>
+        </button>
         <h1>Wonwoo Kang <span lang="ko">강원우</span></h1>
         <p class="role">
             Postdoctoral researcher in mathematics
@@ -138,6 +147,37 @@
             </dl>
         </section>
     </main>
+
+    <dialog id="pentagon-puzzle" aria-labelledby="puzzle-title" aria-describedby="puzzle-goal" closedby="any">
+        <form method="dialog" class="puzzle-heading">
+            <h2 id="puzzle-title">The pentagon puzzle</h2>
+            <button type="submit" aria-label="Close puzzle" autofocus>×</button>
+        </form>
+        <p id="puzzle-goal">Select a numbered diagonal to flip it. Can you visit all five triangulations and return to the start in exactly five flips?</p>
+
+        <div class="puzzle-figures">
+            <div class="puzzle-board" role="group" aria-label="Pentagon ABCDE">
+                <svg viewBox="0 0 320 320" aria-hidden="true"></svg>
+                <button type="button" class="puzzle-diagonal"><span></span></button>
+                <button type="button" class="puzzle-diagonal"><span></span></button>
+            </div>
+            <svg class="flip-graph" viewBox="0 0 220 230" role="img" aria-label="Flip graph"></svg>
+        </div>
+
+        <div class="puzzle-tools">
+            <p id="puzzle-status" role="status" aria-atomic="true"></p>
+            <div class="puzzle-actions">
+                <button type="button" id="puzzle-undo">Undo</button>
+                <button type="button" id="puzzle-reset">Reset</button>
+            </div>
+        </div>
+        <details class="puzzle-math">
+            <summary>How do the weights change?</summary>
+            <p>Each outer edge has weight 1. If you flip a diagonal of weight <var>x</var> and keep one of weight <var>y</var>, the new diagonal has weight <span class="exchange-rule">(1 + <var>y</var>) / <var>x</var></span>.</p>
+            <p class="exchange-example"></p>
+            <p><a href="research.html#skein-demo">Explore the skein relation behind this flip</a></p>
+        </details>
+    </dialog>
 
     <dialog id="photo-viewer" aria-label="Wine and whisky photos" closedby="any">
         <form method="dialog">
