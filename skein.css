@@ -1,10 +1,12 @@
 /* Keep the curve colours consistent in the diagram and the equation. */
 :is(.skein-trigger, #skein-demo) {
     --second-arc: #a54b16;
+    --spoke: #086958;
 }
 
 [data-theme="dark"] :is(.skein-trigger, #skein-demo) {
     --second-arc: #ffb47c;
+    --spoke: #6bdfbd;
 }
 
 .skein-trigger {
@@ -119,6 +121,29 @@ html:has(#skein-demo[open]) {
     text-wrap: pretty;
 }
 
+.skein-cases {
+    display: flex;
+    gap: clamp(14px, 4vw, 26px);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 14px;
+}
+
+#skein-demo .skein-cases button {
+    min-height: 40px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 550;
+}
+
+#skein-demo .skein-cases button:hover,
+#skein-demo .skein-cases [aria-pressed="true"] {
+    color: var(--link);
+    border-color: currentColor;
+}
+
 .skein-figure {
     display: grid;
     grid-template-columns: 48% 1fr;
@@ -154,8 +179,54 @@ html:has(#skein-demo[open]) {
     stroke-linecap: round;
 }
 
-:is(.skein-trigger, #skein-demo) path + path {
+:is(.skein-trigger, #skein-demo) path + path,
+#skein-demo path.skein-upper, #skein-demo .skein-upper path {
     stroke: var(--second-arc);
+}
+
+.skein-notch, .skein-resolution polygon {
+    fill: var(--link);
+}
+
+.skein-resolution.skein-upper polygon {
+    fill: var(--second-arc);
+}
+
+#skein-demo .skein-triangulation path {
+    stroke: var(--muted);
+    opacity: 0.65;
+}
+
+.skein-triangulation {
+    stroke-width: 1.6;
+    stroke-dasharray: 4 5;
+}
+
+.skein-triangulation line {
+    stroke: var(--spoke);
+    stroke-width: 2.5;
+}
+
+#skein-demo:not(.with-coefficients) :is(.skein-triangulation, .skein-coefficient) {
+    display: none;
+}
+
+.skein-option:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.skein-option input {
+    accent-color: var(--link);
+    margin: 0;
+    width: 17px;
+    height: 17px;
 }
 
 .skein-board text {
@@ -225,8 +296,18 @@ html:has(#skein-demo[open]) {
     color: var(--second-arc);
 }
 
+.skein-equation .skein-coefficient, .skein-spoke {
+    color: var(--spoke);
+}
+
 .skein-equation sub {
     font-size: 0.58em;
+}
+
+.skein-equation sup {
+    vertical-align: 0.8em;
+    font-size: 0.78em;
+    line-height: 0;
 }
 
 #skein-demo details {
@@ -265,6 +346,19 @@ html:has(#skein-demo[open]) {
 
     #skein-demo form {
         padding: 6px 0 2px;
+    }
+
+    .skein-cases {
+        margin-bottom: 8px;
+    }
+
+    #skein-demo .skein-cases button {
+        font-size: 0.875rem;
+        min-height: 36px;
+    }
+
+    .skein-option:not([hidden]) {
+        margin-top: 0;
     }
 
     .skein-figure {
@@ -327,10 +421,6 @@ html:has(#skein-demo[open]) {
         line-height: 1.4;
     }
 
-    .skein-caption {
-        min-height: 7rem;
-    }
-
     #skein-demo summary {
         font-size: 0.875rem;
     }
@@ -341,7 +431,49 @@ html:has(#skein-demo[open]) {
     }
 }
 
+@media (max-width: 540px) and (max-height: 680px) {
+    .skein-board {
+        width: min(100%, clamp(163px, 29svh, 196px));
+    }
+
+    .skein-figure {
+        margin: 4px 0;
+        gap: 5px;
+    }
+
+    #skein-demo details {
+        margin-top: 6px;
+    }
+}
+
 @media (min-width: 541px) and (max-height: 550px) {
+    /* Place the example switch next to the heading in landscape. */
+    #skein-demo[open] {
+        display: grid;
+        grid-template-columns: 1fr auto 52px;
+    }
+
+    #skein-demo > * {
+        grid-column: 1 / -1;
+    }
+
+    #skein-demo form {
+        grid-row: 1;
+    }
+
+    #skein-title {
+        font-size: 1.25rem;
+    }
+
+    #skein-demo .skein-cases {
+        grid-area: 1 / 2;
+        position: sticky;
+        top: 6px;
+        z-index: 2;
+        align-self: center;
+        margin: 0;
+    }
+
     .skein-figure {
         grid-template-columns: 38% 1fr;
         margin: 4px 0;
