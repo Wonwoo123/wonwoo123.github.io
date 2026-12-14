@@ -138,4 +138,11 @@
     trigger.disabled = false;
     trigger.title = 'Open the pentagon puzzle';
     trigger.addEventListener('click', () => puzzle.showModal());
+    if (location.hash === '#pentagon-puzzle') {
+        trigger.focus({ preventScroll: true });
+        puzzle.showModal();
+        puzzle.addEventListener('close', () => {
+            window.history.replaceState(window.history.state, '', location.pathname + location.search);
+        }, { once: true });
+    }
 })();
