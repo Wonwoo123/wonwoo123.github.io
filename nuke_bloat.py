@@ -10,8 +10,12 @@ clean_html = """<!DOCTYPE html>
     <link rel="icon" type="image/png" href="./Images/favicon.png">
     <link href="./main.css" rel="stylesheet" type="text/css">
     <link href="./skein.css" rel="stylesheet">
+    <link href="./snake.css" rel="stylesheet">
+    <link href="./unimodality.css" rel="stylesheet">
     <script defer src="./research.js"></script>
     <script defer src="./skein.js"></script>
+    <script defer src="./snake.js"></script>
+    <script defer src="./unimodality.js"></script>
     <script defer src="./bibtex.js"></script>
     <script>
     function togglePanel(id) {
@@ -62,6 +66,7 @@ clean_html = """<!DOCTYPE html>
                     I also work on topological data analysis, network science, and quantitative finance,
                     exploring applications of mathematical methods to complex data and dynamical systems.
                 </p>
+                <div class="illustration-links"></div>
             </section>
 
             <h2>Published Papers</h2>

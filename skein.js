@@ -1,5 +1,5 @@
 (() => {
-    const overview = document.querySelector('.research-overview p');
+    const overview = document.querySelector('.illustration-links');
     const dialog = document.createElement('dialog');
     if (!overview || typeof dialog.showModal !== 'function') return;
 

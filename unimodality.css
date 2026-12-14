@@ -1,0 +1,521 @@
+html:has(#unimodality-demo[open]) { overflow: hidden; }
+
+#snake-graphs #snake-to-ranks {
+    display: block;
+    margin: 4px auto 0;
+    min-height: 34px;
+    font-size: 0.9375rem;
+}
+
+#snake-to-ranks:hover { text-decoration: underline; }
+
+#unimodality-demo {
+    --green: #086958;
+    --tint: #daefe7;
+    --seam: #a54b16;
+    box-sizing: border-box;
+    width: 47rem;
+    max-width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 0 clamp(14px, 4vw, 30px) 16px;
+    background: var(--page);
+    color: var(--text);
+    box-shadow: 0 16px 70px rgb(4 14 29 / 25%);
+    overscroll-behavior: contain;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+[data-theme="dark"] #unimodality-demo {
+    --green: #6bdfbd;
+    --tint: #173c36;
+    --seam: #ffb47c;
+}
+
+#unimodality-demo::backdrop {
+    background: rgb(7 20 38 / 55%);
+    backdrop-filter: blur(3px);
+}
+
+#unimodality-demo p {
+    margin: 0;
+    text-wrap: pretty;
+    color: var(--muted);
+}
+
+#unimodality-demo button, #rank-example {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0;
+    color: var(--link);
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+#unimodality-demo button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.rank-head, .rank-cases, .rank-context, .rank-tools, .rank-tools > div,
+.rank-options, .rank-options label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rank-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--page);
+    padding: 12px 0 4px;
+}
+
+#rank-title {
+    border: 0;
+    padding: 0;
+    font-size: clamp(1.3rem, 5vw, 1.85rem);
+}
+
+#unimodality-demo .rank-head button {
+    width: 42px;
+    height: 42px;
+    margin-right: -6px;
+    color: var(--muted);
+    font: 1.65rem/1 system-ui, sans-serif;
+}
+
+.rank-cases {
+    border-bottom: 1px solid var(--rule);
+    justify-content: flex-start;
+    gap: clamp(14px, 4vw, 26px);
+}
+
+#unimodality-demo .rank-cases button {
+    min-height: 42px;
+    color: var(--muted);
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+#unimodality-demo .rank-cases button:is([aria-pressed="true"], :hover) {
+    border-bottom-color: currentColor;
+    color: var(--link);
+}
+
+.rank-context {
+    margin: 12px 0 18px;
+    justify-content: flex-start;
+    gap: 16px;
+}
+
+#rank-example {
+    background: var(--page);
+    border: 1px solid var(--rule);
+    padding: 4px 8px;
+    min-height: 36px;
+}
+
+#unimodality-demo h3 {
+    color: var(--heading);
+    font: bold 1.24rem/1.3 Georgia, serif;
+}
+
+.rank-figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    text-align: center;
+}
+
+.rank-figures section {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    place-items: center;
+    min-width: 0;
+}
+
+.rank-figures section + section { border-left: 1px solid var(--line); }
+
+/* Position buttons at the vertices of a Hasse diagram, with larger elements above. */
+.rank-poset {
+    --size: 44px;
+    position: relative;
+    width: min(calc(100% - 78px), calc(98px * var(--steps)));
+    height: calc(var(--levels) * 56px);
+    margin-block: 36px;
+}
+
+.notched .rank-poset { --size: 38px; }
+
+.rank-poset svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke: var(--muted);
+    stroke-width: 2;
+}
+
+.rank-poset .extra {
+    stroke: var(--seam);
+    stroke-dasharray: 5 4;
+}
+
+#unimodality-demo .rank-poset button {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: var(--size);
+    height: var(--size);
+    background: var(--page);
+    border-radius: 50%;
+    border: 1.8px solid var(--muted);
+    color: var(--muted);
+    font: italic 1rem Georgia, serif;
+}
+
+#unimodality-demo .rank-poset [aria-disabled="true"] { cursor: help; }
+#unimodality-demo .rank-poset [aria-disabled="false"] { color: var(--green); border-color: currentColor; }
+#unimodality-demo .rank-poset [aria-pressed="true"] {
+    background: var(--link);
+    border-color: var(--link);
+    color: var(--page);
+}
+
+.rank-poset [aria-disabled="false"]::after {
+    content: "+";
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--page);
+    font: 600 0.875rem/17px system-ui, sans-serif;
+    width: 17px;
+    box-shadow: 0 0 0 2px var(--page);
+}
+
+.rank-poset [aria-pressed="true"][aria-disabled="false"]::after {
+    content: "−";
+    background: var(--heading);
+}
+
+.rank-poset [aria-disabled="false"]:hover { box-shadow: 0 0 0 4px var(--accent-bg); }
+
+.rank-graph {
+    display: block;
+    width: min(91%, calc(76px * var(--width)));
+    max-height: 168px;
+    margin: 8px 0;
+    fill: var(--heading);
+}
+
+.rank-graph rect { fill: var(--panel); }
+.rank-graph .shaded { fill: var(--tint); }
+.rank-graph text {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 0.29px;
+}
+.notched .rank-graph text { font-size: 0.43px; }
+
+.rank-graph path {
+    stroke: var(--muted);
+    stroke-width: 0.041;
+    fill: none;
+}
+.rank-graph path.matched { stroke: var(--link); stroke-width: 0.092; }
+.rank-graph path.cut { stroke: var(--seam); stroke-dasharray: 0.13 0.1; stroke-width: 0.07; }
+
+#unimodality-demo :is(.rank-legend, .rank-caption) {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 6px;
+}
+
+.rank-legend span {
+    font-weight: bold;
+    color: var(--heading);
+}
+
+.rank-legend span:first-child { color: var(--green); }
+
+.rank-tools {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+}
+
+#unimodality-demo .rank-tools button, #unimodality-demo .rank-pairs button {
+    min-height: 36px;
+    border: 1px solid var(--rule);
+    color: var(--secondary-link);
+}
+
+#unimodality-demo .rank-tools div button {
+    min-width: 36px;
+    padding-bottom: 3px;
+    font: 1.5rem/1 system-ui, sans-serif;
+}
+
+#unimodality-demo #rank-clear {
+    padding-inline: 12px;
+    font-size: 0.875rem;
+}
+
+#unimodality-demo :is(.rank-head, .rank-tools, .rank-pairs) button:enabled:hover {
+    background: var(--accent-bg);
+}
+
+.rank-options {
+    padding: 8px 0 2px;
+    flex-wrap: wrap;
+    gap: 0 8px;
+}
+
+.rank-options label {
+    min-height: 34px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 550;
+}
+
+#rank-principal {
+    margin: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--link);
+}
+
+.rank-equation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    align-items: center;
+    font: 1.32rem/1.2 Georgia, serif;
+    color: var(--heading);
+}
+
+.rank-equation span { white-space: nowrap; }
+.rank-equation sup { font-size: 0.63em; }
+
+#unimodality-demo .rank-equation button {
+    color: inherit;
+    font-weight: normal;
+    min-width: 34px;
+    min-height: 36px;
+    padding-inline: 6px;
+    border: 1px solid transparent;
+}
+
+#unimodality-demo .rank-equation button:hover,
+#unimodality-demo .rank-equation [aria-pressed="true"] {
+    border-color: var(--link);
+    color: var(--link);
+}
+
+#unimodality-demo .rank-equation [aria-pressed="true"] {
+    background: var(--accent-bg);
+    box-shadow: inset 0 0 0 1px var(--link);
+}
+
+.rank-weights {
+    text-align: center;
+    font: 1.08rem/1.45 Georgia, serif;
+    margin-top: 4px;
+}
+
+.rank-weights span:first-child { color: var(--green); }
+.rank-weights span:last-child, .rank-weights var { white-space: nowrap; }
+.rank-weights :is(sub, sup) { font-size: 0.7em; }
+.rank-sum span { display: inline-block; font: 1.05rem Georgia, serif; }
+.rank-sum .selected { color: var(--green); font-weight: bold; }
+
+/* Bars share a zero baseline. Entire columns are selectable, including labels. */
+.rank-chart {
+    scroll-margin-top: 64px;
+    display: flex;
+    width: min(100%, 34rem);
+    justify-content: center;
+    margin: 8px auto 0;
+    --max-bar: clamp(68px, 11svh, 108px);
+}
+
+#unimodality-demo .rank-chart button {
+    flex: 1;
+    max-width: 5.5rem;
+    height: calc(var(--max-bar) + 52px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.rank-chart i {
+    width: 68%;
+    height: calc(var(--max-bar) * var(--height));
+    box-sizing: border-box;
+    margin-top: 3px;
+    border: 1px solid var(--secondary-link);
+    border-bottom: none;
+    background: var(--accent-bg);
+    border-radius: 4px 4px 0 0;
+}
+
+.rank-chart button span:last-child {
+    width: 100%;
+    border-top: 1px solid var(--muted);
+    padding-top: 3px;
+}
+
+#unimodality-demo .rank-chart [aria-pressed="true"] {
+    color: var(--link);
+    font-weight: 700;
+}
+
+.rank-chart button:hover i, .rank-chart [aria-pressed="true"] i {
+    border-color: var(--link);
+    background: var(--link);
+}
+
+.rank-chart .compare i { box-shadow: 0 0 0 3px var(--seam); }
+
+#unimodality-demo details {
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+}
+
+#unimodality-demo summary {
+    padding: 10px 0 0;
+    color: var(--link);
+    font-weight: 550;
+    cursor: pointer;
+}
+
+#unimodality-demo details :is(p, h3) { margin-top: 10px; }
+.rank-sequence { font: 1.1rem Georgia, serif; }
+.rank-sequence strong, .rank-caption strong { color: var(--heading); }
+
+.rank-pairs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 0.875rem;
+}
+
+#unimodality-demo .rank-pairs button[aria-pressed="true"] {
+    color: var(--seam);
+    border-color: currentColor;
+}
+
+@media (min-width: 700px) {
+    .notched .rank-equation { font-size: 1.18rem; gap: 0 3px; }
+    #unimodality-demo.notched .rank-equation button { padding-inline: 3px; }
+}
+
+@media (max-width: 720px), (max-height: 800px) {
+    #unimodality-demo { padding: 0 16px 12px; }
+    .rank-head { padding: 4px 0 0; }
+    .rank-context { margin: 8px 0 12px; gap: 12px; }
+    .rank-poset { --size: 38px; height: calc(var(--levels) * 47px); margin-block: 34px 26px; }
+    .rank-graph { max-height: 140px; }
+    .rank-tools { padding: 6px 0; }
+    .rank-options { padding-top: 4px; }
+    .rank-chart { --max-bar: clamp(60px, 10svh, 90px); margin-top: 4px; }
+    .rank-equation { font-size: 1.18rem; gap: 0 4px; }
+    #unimodality-demo .rank-equation button { padding-inline: 4px; }
+}
+
+@media (max-width: 620px) {
+    #unimodality-demo { font-size: 0.875rem; padding-inline: 12px; }
+    #unimodality-demo h3 { font-size: 1.06rem; }
+    .rank-figures { grid-template-columns: 53% 47%; }
+    .rank-context { flex-wrap: wrap; gap: 6px; }
+    #rank-example { min-height: 34px; }
+    #rank-hint { flex: 1 1 215px; }
+    .rank-tools, .rank-tools > div { gap: 7px; }
+    .rank-poset { --size: 35px; width: min(calc(100% - 58px), calc(62px * var(--steps))); }
+    #unimodality-demo .rank-poset button { font-size: 0.875rem; }
+    .rank-graph { max-height: 112px; }
+    .rank-graph text { font-size: 0.32px; }
+    #unimodality-demo :is(.rank-legend, .rank-caption), .rank-options label { font-size: 0.85rem; }
+    #unimodality-demo #rank-clear { padding-inline: 8px; }
+    .rank-equation { font-size: 1.125rem; gap: 0 3px; }
+    #unimodality-demo .rank-equation button { min-width: 30px; padding-inline: 3px; }
+    .rank-pairs { font-size: 0.8125rem; }
+    #unimodality-demo .rank-chart button { font-size: 0.8125rem; }
+    .rank-chart i { width: 75%; }
+    .rank-weights { font-size: 1rem; }
+}
+
+@media (max-width: 570px) {
+    .notched .rank-figures { grid-template-columns: 1fr; }
+    .notched .rank-poset { --size: 36px; height: 82px; margin-block: 30px 24px; }
+    .notched .rank-figures section + section {
+        border: none;
+        grid-template-rows: auto;
+        grid-template-columns: 42% 58%;
+    }
+    .notched .rank-graph { max-height: 126px; margin: 3px 0; }
+}
+
+@media (max-width: 398px) {
+    .rank-cases { gap: 8px; justify-content: space-between; font-size: 0.8125rem; }
+    .rank-tools, .rank-tools > div { gap: 4px; }
+    #unimodality-demo .rank-tools { font-size: 0.8125rem; }
+    #unimodality-demo .rank-tools div button { min-width: 32px; }
+    #unimodality-demo #rank-clear { padding-inline: 5px; font-size: 0.8125rem; }
+    .rank-poset { --size: 32px; width: calc(100% - 53px); }
+    .rank-poset [aria-disabled="false"]::after { width: 15px; font-size: 0.75rem; line-height: 15px; }
+    #unimodality-demo .rank-poset button { font-size: 0.8125rem; }
+    .notched .rank-poset { --size: 32px; }
+    #unimodality-demo :is(.rank-legend, .rank-caption) { font-size: 0.8125rem; }
+    .rank-graph text { font-size: 0.35px; }
+}
+
+@media (max-width: 355px) {
+    #unimodality-demo { padding-inline: 9px; }
+    #unimodality-demo h3 { font-size: 0.95rem; }
+    #unimodality-demo .rank-tools, #unimodality-demo #rank-clear { font-size: 0.75rem; }
+    #unimodality-demo .rank-tools div button { min-width: 30px; }
+    .rank-cases { font-size: 0.78rem; }
+}
+
+@media (max-height: 650px) {
+    #unimodality-demo { line-height: 1.35; }
+    #unimodality-demo .rank-cases button { min-height: 36px; }
+    .rank-context { margin: 4px 0 8px; }
+    .rank-graph { max-height: 118px; }
+    .rank-chart { --max-bar: 54px; }
+    .rank-poset { height: calc(var(--levels) * 41px); }
+}
+
+@media (max-height: 650px) and (max-width: 430px) {
+    #rank-hint { flex-basis: 110px; font-size: 0.8125rem; }
+    #rank-hint span, .rank-options h3 { display: none; }
+    .rank-options { justify-content: center; padding-top: 0; }
+    .rank-poset { margin-block: 27px 21px; }
+    #unimodality-demo .rank-legend { margin-top: 2px; font-size: 0.75rem; }
+    .rank-tools { padding-block: 4px; }
+    .rank-chart { margin-top: 0; --max-bar: 49px; }
+    #unimodality-demo .rank-chart button { height: calc(var(--max-bar) + 44px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rank-chart i, .rank-poset button { transition: background-color 140ms; }
+}
