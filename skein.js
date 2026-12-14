@@ -63,7 +63,7 @@
     function radii(small) {
         return `<path d="M-104 0H0"/><path d="M0 0H104"/>
             <polygon class="skein-notch" transform="${small ? 'translate(-46 0) scale(2.6)' : 'translate(-22 0)'}"
-                     points="-7,-7 7,7 7,-7 -7,7"/>`;
+                     points="0,0 -7,-7 7,-7 0,0 7,7 -7,7"/>`;
     }
 
     function route(y) {
