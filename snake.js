@@ -164,37 +164,38 @@ const snakeGraphs = (() => {
     let example, net, matchings;
     let chosen = new Set();
 
-    function drawPolygon() {
-        const letters = [...example.vertices];
-        const names = net.tiles.map(t => t.name);
+    // Both illustrations use the same triangulation and crossing order.
+    function drawPolygon(svg, shape, target, tiles) {
+        const letters = [...shape.vertices];
+        const names = tiles.map(t => t.name);
         const description = new Intl.ListFormat('en').format(names);
-        dialog.querySelector('#snake-crossings').innerHTML =
-            `<strong>${arc.value}</strong> crosses ${description}. Each crossing gives one tile.`;
-        polygon.setAttribute('aria-label',
-            `${example.vertices} triangulated by ${example.tiles.map(t => t[0]).join(', ')}. Arc ${arc.value} crosses ${description}.`);
+        svg.setAttribute('aria-label',
+            `${shape.vertices} triangulated by ${shape.tiles.map(t => t[0]).join(', ')}. Arc ${target} joins ${target[0]} and ${target[1]} and crosses ${description}.`);
         const points = {};
         const labels = letters.map((letter, i) => {
             const angle = 2 * Math.PI * i / letters.length;
             const x = 104 * Math.sin(angle), y = -104 * Math.cos(angle);
             points[letter] = [x, y];
-            return `<circle cx="${x}" cy="${y}" r="4.3"/>
-                <text x="${1.16 * x}" y="${1.16 * y}">${letter}</text>`;
+            const endpoint = target.includes(letter) ? ' class="arc-end"' : '';
+            return `<circle${endpoint} cx="${x}" cy="${y}" r="4.3"/>
+                <text${endpoint} x="${1.16 * x}" y="${1.16 * y}">${letter}</text>`;
         });
         const line = ([a, b], cls) =>
             `<line class="${cls}" x1="${points[a][0]}" y1="${points[a][1]}" x2="${points[b][0]}" y2="${points[b][1]}"/>`;
-        const regions = net.tiles.map(({ corners }) =>
+        const regions = tiles.map(({ corners }) =>
             `<polygon class="snake-quad" points="${[...corners].map(letter => points[letter]).join(' ')}"/>`);
-        const diagonals = example.tiles.map(([name]) =>
+        const diagonals = shape.tiles.map(([name]) =>
             line(name, names.includes(name) ? 'crossed' : ''));
-        const [p, q] = [...arc.value].map(v => points[v]);
-        const crossings = net.tiles.map(({ name }) => {
+        const [p, q] = [...target].map(v => points[v]);
+        const crossings = tiles.map(({ name }) => {
             const [[x, y], [u, v]] = [...name].map(l => points[l]);
             const side = ([a, b]) => (u - x) * (b - y) - (v - y) * (a - x);
             const t = side(p) / (side(p) - side(q));
             return `<circle class="snake-crossing" cx="${p[0] + t * (q[0] - p[0])}" cy="${p[1] + t * (q[1] - p[1])}" r="5"/>`;
         });
-        polygon.innerHTML = `<polygon points="${Object.values(points).join(' ')}"/>
-            ${regions.join('')}${diagonals.join('')}${line(arc.value, 'snake-target')}${crossings.join('')}${labels.join('')}`;
+        svg.innerHTML = `<polygon points="${Object.values(points).join(' ')}"/>
+            ${regions.join('')}${diagonals.join('')}${line(target, 'snake-target')}${crossings.join('')}${labels.join('')}`;
+        return description;
     }
 
     function place(tag, cls, x, y, step) {
@@ -383,7 +384,9 @@ const snakeGraphs = (() => {
     function selectArc() {
         net = graphFor(example, arc.value);
         matchings = findMatchings(net);
-        drawPolygon();
+        const description = drawPolygon(polygon, example, arc.value, net.tiles);
+        dialog.querySelector('#snake-crossings').innerHTML =
+            `<strong>${arc.value}</strong> crosses ${description}. Each crossing gives one tile.`;
         drawGraph();
         drawExpansion();
         showMatching(0);
@@ -467,7 +470,7 @@ const snakeGraphs = (() => {
 
     // Share the same graph and matching order with the rank polynomial view.
     return {
-        examples, availableArcs, graphFor, findMatchings,
+        examples, availableArcs, graphFor, findMatchings, drawPolygon,
         selection: () => ({
             example, arc: arc.value,
             index: matchings.findIndex(m => m.chosen.every(edge => chosen.has(edge)))
