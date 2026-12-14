@@ -37,14 +37,14 @@ RELATED_PROCEEDINGS = {
     "2405.13302": "COMPLEX NETWORKS 2026 (to appear)",
 }
 
-# arXiv ID -> (research area, matching section ID in talks.html).
-# Unclassified papers remain available under All and Other.
+# arXiv ID -> (research area, permanent URL fragment).
+# A matching section in talks.html is optional.
 PAPERS = {
     "2508.04396": ("Cluster Algebras", "unimodality"),
     "2405.13302": ("Network Science", "transport-free-bounds"),
-    "2612.08006": ("Finance", None),
-    "2512.05463": ("TDA", None),
-    "2606.21923": ("Cluster Algebras", None),
+    "2612.08006": ("Finance", "neural-ode-price-surges"),
+    "2512.05463": ("TDA", "persistent-laplacians"),
+    "2606.21923": ("Cluster Algebras", "higher-q-continued-fractions"),
     "2605.04982": ("Cluster Algebras", "punctured-orbifolds"),
     "2409.04957": ("Cluster Algebras", "punctured-surfaces"),
 }
@@ -72,6 +72,15 @@ def paper_identifier(arxiv_num, doi, url):
         f'{doi} {url}', re.I
     )
     return match.group(1) if match else JOURNAL_DOIS.get(doi.lower())
+
+
+def default_fragment(identifier, doi, key):
+    """Keep new paper links independent of title edits and list position."""
+    if identifier:
+        return f"arxiv-{identifier}"
+    if doi:
+        return "doi-" + re.sub(r"[^a-z0-9]+", "-", doi.lower()).strip("-")
+    return f"zotero-{key}" if key else ""
 
 
 def submission_dates(identifiers):
@@ -229,12 +238,14 @@ for index, item in enumerate(items):
     doi = data.get("DOI", "")
     paper_url = data.get("url", "")
     identifier = paper_identifier(arxiv_num, doi, paper_url)
-    area, talk_id = PAPERS.get(identifier, (None, None))
+    area, fragment = PAPERS.get(identifier, (None, None))
     if not area:
         # New papers can be classified with a matching Zotero tag.
         tags = (t["tag"].strip().casefold() for t in data.get("tags", []))
         area = next((AREA_TAGS[t] for t in tags if t in AREA_TAGS), "Other")
-    anchor = f' id="{talk_id}"' if talk_id else ""
+    if not fragment:
+        fragment = default_fragment(identifier, doi, item.get("key") or data.get("key"))
+    anchor = f' id="{escape(fragment)}"' if fragment else ""
     
     title_link = ""
     if doi:
@@ -283,8 +294,17 @@ for index, item in enumerate(items):
         item.append(f'        <p class="journal">{journal_info}.</p>')
 
     actions = []
+    if is_preprint:
+        arxiv_num = identifier
     if arxiv_num:
-        actions.append(f'<span>arXiv: <a href="https://arxiv.org/abs/{arxiv_num}" target="_blank" rel="noopener noreferrer">{arxiv_num}</a></span>')
+        actions.append('<div class="paper-files">')
+        actions.append(f'    <span>arXiv: <a href="https://arxiv.org/abs/{arxiv_num}" target="_blank" rel="noopener noreferrer">{arxiv_num}</a></span>')
+        if is_preprint:
+            actions.append(
+                f'    <a class="paper-pdf" href="https://arxiv.org/pdf/{arxiv_num}" target="_blank" '
+                f'rel="noopener noreferrer" aria-label="PDF of arXiv paper {arxiv_num}">PDF</a>'
+            )
+        actions.append('</div>')
     if abstract:
         actions.append(f'<a href="javascript:toggleAbstract(\'{paper_id}\')" aria-controls="{paper_id}" aria-expanded="false">Abstract</a>')
     if clean_bibtex:
@@ -300,12 +320,12 @@ for index, item in enumerate(items):
             f'Related proceedings <span class="venue">{RELATED_PROCEEDINGS[identifier]}</span></p>'
         )
 
-    if talk_id:
-        talk = talks.sections[talk_id]
+    talk = talks.sections.get(fragment)
+    if talk:
         count = talk["count"]
         heading = "Related talk" if count == 1 else "Related talks"
         label = "presentation" if count == 1 else "presentations"
-        links = [f'<a href="talks.html#{talk_id}">{count} {label}</a>']
+        links = [f'<a href="talks.html#{fragment}">{count} {label}</a>']
         links.extend(
             f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
             for name, url in talk["links"]

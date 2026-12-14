@@ -37,8 +37,7 @@
         return { next, replacement };
     }
 
-    function flip(slot) {
-        if (history.length > cycle.length) return;
+    function recordFlip(slot) {
         const state = history.at(-1);
         const { edges, weights, matrix } = state;
         const { next, replacement } = move(state, slot);
@@ -50,9 +49,14 @@
         newEdges[slot] = replacement;
         newWeights[slot] = (1 + y) / x;
         history.push({
-            node: next, edges: newEdges, weights: newWeights, matrix: mutate(matrix, slot),
+            slot, node: next, edges: newEdges, weights: newWeights, matrix: mutate(matrix, slot),
             calculation: `${edges[slot]} → ${replacement}    (1 + ${y}) / ${x} = ${newWeights[slot]}`
         });
+    }
+
+    function flip(slot) {
+        if (history.length > cycle.length) return;
+        recordFlip(slot);
         render();
     }
 
@@ -165,6 +169,8 @@
         const finished = flips === cycle.length;
         const solved = finished && node === 0 && visited.size === cycle.length;
 
+        exchanges.hidden = !coefficients.checked;
+        puzzle.querySelectorAll('.puzzle-principal-note').forEach(p => p.hidden = exchanges.hidden);
         if (coefficients.checked) showExchanges(state, finished);
         initialEdges.forEach((line, i) => {
             line.style.display = edges.includes(cycle[0][i]) ? 'none' : '';
@@ -193,12 +199,8 @@
     }
 
     coefficients.addEventListener('change', () => {
-        exchanges.hidden = !coefficients.checked;
-        puzzle.querySelectorAll('.puzzle-principal-note').forEach(p => p.hidden = exchanges.hidden);
-        if (coefficients.checked) {
-            showExchanges(history.at(-1), history.length > cycle.length);
-            exchanges.scrollIntoView({ block: 'nearest' });
-        }
+        render();
+        if (coefficients.checked) exchanges.scrollIntoView({ block: 'nearest' });
     });
     buttons.forEach((button, i) => button.addEventListener('click', () => flip(i)));
     undo.addEventListener('click', () => {
@@ -215,11 +217,19 @@
     trigger.disabled = false;
     trigger.title = 'Open the pentagon puzzle';
     trigger.addEventListener('click', () => puzzle.showModal());
-    if (location.hash === '#pentagon-puzzle') {
-        trigger.focus({ preventScroll: true });
-        puzzle.showModal();
-        puzzle.addEventListener('close', () => {
-            window.history.replaceState(window.history.state, '', location.pathname + location.search);
-        }, { once: true });
-    }
+    shareLinks.illustration(puzzle, trigger, {
+        state() {
+            return { flips: history.slice(1).map(step => step.slot).join(''), principal: coefficients.checked };
+        },
+        restore(params) {
+            // Replay the two button choices so Undo and the exchange matrix agree.
+            const flips = params.get('flips') || '';
+            history.length = 1;
+            if (flips.length <= cycle.length && !/[^01]/.test(flips)) {
+                for (const slot of flips) recordFlip(Number(slot));
+            }
+            coefficients.checked = params.get('principal') === '1';
+            render();
+        }
+    });
 })();
