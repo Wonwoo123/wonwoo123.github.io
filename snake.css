@@ -1,0 +1,775 @@
+.illustration-links:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+    margin-top: 12px;
+}
+
+html:has(#snake-graphs[open]) {
+    overflow: hidden;
+}
+
+#snake-graphs {
+    --arc: #a54b16;
+    --factor: #086958;
+    --inside: #daefe7;
+    box-sizing: border-box;
+    width: 47rem;
+    max-width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 0 clamp(16px, 4vw, 30px) 18px;
+    background: var(--page);
+    color: var(--text);
+    box-shadow: 0 16px 70px rgb(4 14 29 / 25%);
+    overscroll-behavior: contain;
+    line-height: 1.5;
+}
+
+[data-theme="dark"] #snake-graphs {
+    --arc: #ffb47c;
+    --factor: #6bdfbd;
+    --inside: #173c36;
+}
+
+#snake-graphs::backdrop {
+    background: rgb(7 20 38 / 55%);
+    backdrop-filter: blur(3px);
+}
+
+#snake-graphs button {
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--link);
+    padding: 0;
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+#snake-graphs button:disabled {
+    cursor: default;
+    color: var(--muted);
+}
+
+#snake-graphs p {
+    margin: 0;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+.snake-header, .snake-choices, .snake-choices > div, .snake-intro, .snake-tools,
+.snake-nav, .snake-options, #snake-graphs label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.snake-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--page);
+    padding: 16px 0 6px;
+}
+
+#snake-title {
+    border: 0;
+    padding: 0;
+    font-size: clamp(1.3rem, 5vw, 1.85rem);
+}
+
+#snake-graphs .snake-header button {
+    width: 42px;
+    height: 42px;
+    margin-right: -8px;
+    color: var(--muted);
+    font: 1.65rem/1 system-ui, sans-serif;
+}
+
+.snake-choices {
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+}
+
+.snake-choices > div {
+    gap: clamp(14px, 4vw, 26px);
+}
+
+#snake-graphs .snake-choices button {
+    min-height: 44px;
+    color: var(--muted);
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+#snake-graphs .snake-choices button:is([aria-pressed="true"], :hover) {
+    color: var(--link);
+    border-bottom-color: currentColor;
+}
+
+#snake-graphs label {
+    font-weight: 550;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+#snake-arc {
+    background: var(--page);
+    color: var(--arc);
+    font: inherit;
+    padding: 3px 6px;
+    min-height: 34px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.snake-intro {
+    padding-top: 10px;
+}
+
+#snake-crossings strong {
+    color: var(--arc);
+}
+
+#snake-graphs #snake-replay {
+    min-height: 36px;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+#snake-replay:hover {
+    text-decoration: underline;
+}
+
+/* Each square is paired with the diagonal it crosses. */
+.snake-figures {
+    display: grid;
+    grid-template-columns: 39% 61%;
+    place-items: center;
+    margin: 10px 0 16px;
+}
+
+.snake-polygon {
+    display: block;
+    width: min(94%, 29svh, 248px);
+    fill: var(--heading);
+    font: italic 19px Georgia, serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.snake-polygon polygon {
+    fill: var(--accent-bg);
+    stroke: var(--secondary-link);
+    stroke-width: 1.6;
+}
+
+.snake-polygon .snake-quad {
+    fill: var(--link);
+    opacity: 0;
+}
+
+.snake-polygon .snake-quad.highlight {
+    opacity: 0.18;
+}
+
+.snake-polygon line {
+    stroke: var(--muted);
+    stroke-width: 1.8;
+}
+
+.snake-polygon .crossed {
+    stroke: var(--link);
+    stroke-width: 3;
+}
+
+.snake-polygon line.highlight {
+    stroke-width: 6;
+}
+
+.snake-polygon .snake-target {
+    stroke: var(--arc);
+    stroke-width: 4;
+}
+
+.snake-crossing {
+    fill: var(--arc);
+    stroke: var(--page);
+    stroke-width: 1.8;
+}
+
+/* One coordinate system for tile faces, edge buttons and corner labels. */
+.snake-graph {
+    --unit: clamp(72px, min(15vw, 12svh), 110px);
+    --hit: 36px;
+    position: relative;
+    width: calc(var(--cols) * var(--unit));
+    height: calc(var(--rows) * var(--unit));
+    margin: 30px 0;
+}
+
+.snake-graph > * {
+    position: absolute;
+}
+
+.snake-face {
+    width: var(--unit);
+    height: var(--unit);
+    background-color: var(--panel);
+    transition: background-color 140ms;
+}
+
+.snake-face.enclosed {
+    background-color: var(--inside);
+}
+
+#snake-graphs .snake-flip {
+    transform: translate(-50%, -50%);
+    width: calc(var(--unit) - var(--hit));
+    height: calc(var(--unit) - var(--hit));
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    line-height: 1.1;
+    font-size: 0.9375rem;
+}
+
+#snake-graphs .snake-flip:enabled {
+    background: var(--accent-bg);
+    box-shadow: inset 0 0 0 1px var(--link);
+    border-radius: 50%;
+}
+
+#snake-graphs .snake-flip:enabled:hover {
+    background: var(--link);
+    color: var(--page);
+}
+
+.snake-flip span {
+    font: 1.2rem/1 system-ui, sans-serif;
+}
+
+.snake-flip:disabled span {
+    display: none;
+}
+
+#snake-graphs .snake-edge {
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: var(--unit);
+    height: var(--hit);
+    color: var(--muted);
+}
+
+#snake-graphs .snake-edge.vertical {
+    width: var(--hit);
+    height: var(--unit);
+}
+
+.snake-edge::before {
+    content: "";
+    background: currentColor;
+    border-radius: 6px;
+    opacity: 0.65;
+    width: 100%;
+    height: 3px;
+}
+
+.snake-edge.vertical::before {
+    width: 3px;
+    height: 100%;
+}
+
+#snake-graphs .snake-edge[aria-pressed="true"] {
+    color: var(--link);
+}
+
+.snake-edge[aria-pressed="true"]::before {
+    opacity: 1;
+    height: 7px;
+}
+
+.snake-edge.vertical[aria-pressed="true"]::before {
+    width: 7px;
+    height: 100%;
+}
+
+@media (hover: hover) {
+    #snake-graphs .snake-edge:hover {
+        color: var(--arc);
+    }
+
+    .snake-edge:hover::before {
+        opacity: 1;
+    }
+}
+
+.snake-dot {
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--heading);
+    background: var(--page);
+}
+
+.snake-dot.covered {
+    background: var(--heading);
+}
+
+.snake-dot span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font: italic 1.1rem/1 Georgia, serif;
+    color: var(--heading);
+}
+
+.snake-dot .above { left: 50%; top: -14px; }
+.snake-dot .below { left: 50%; top: 22px; }
+.snake-dot .before { left: -14px; top: 50%; }
+.snake-dot .inside-bend { left: 21px; top: -12px; }
+
+#snake-graphs #snake-instructions {
+    font-size: 0.9375rem;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.snake-tools {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+}
+
+.snake-nav {
+    gap: 12px;
+}
+
+#snake-graphs .snake-tools button {
+    border: 1px solid var(--rule);
+    min-height: 38px;
+    min-width: 38px;
+    color: var(--secondary-link);
+}
+
+#snake-graphs .snake-nav button {
+    font: 1.5rem/1 system-ui, sans-serif;
+    padding-bottom: 3px;
+}
+
+#snake-graphs #snake-clear {
+    padding: 0 12px;
+    font-size: 0.875rem;
+}
+
+#snake-graphs :is(.snake-header, .snake-tools) button:enabled:hover {
+    background: var(--accent-bg);
+}
+
+#snake-clear:disabled {
+    opacity: 0.6;
+}
+
+/* The terms stay distinct even if specializing all y's to 1 makes them equal. */
+.snake-options {
+    padding-top: 10px;
+    flex-wrap: wrap;
+}
+
+.snake-options h3 {
+    font: bold 1.28rem/1.3 Georgia, serif;
+}
+
+.snake-options label {
+    min-height: 36px;
+}
+
+#snake-coefficients {
+    margin: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--link);
+}
+
+.snake-equation, .snake-terms {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.snake-equation {
+    gap: 12px;
+    margin: 6px 0 12px;
+    font: 1.35rem/1.3 Georgia, serif;
+    color: var(--heading);
+}
+
+.snake-variable, .snake-terms > span {
+    white-space: nowrap;
+}
+
+.snake-terms {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 2px 4px 7px;
+    border-bottom: 1.5px solid var(--heading);
+}
+
+#snake-graphs .snake-terms button {
+    padding: 2px 7px;
+    min-width: 38px;
+    min-height: 38px;
+    font-weight: normal;
+    color: inherit;
+    border: 1px solid transparent;
+}
+
+#snake-graphs .snake-terms button:hover,
+#snake-graphs .snake-terms [aria-pressed="true"] {
+    border-color: var(--link);
+    color: var(--link);
+}
+
+#snake-graphs .snake-terms [aria-pressed="true"] {
+    background: var(--accent-bg);
+    box-shadow: inset 0 0 0 1px var(--link);
+}
+
+.snake-denominator {
+    text-align: center;
+    padding-top: 3px;
+}
+
+.snake-equation :is(sub, sup) {
+    font-size: 0.6em;
+}
+
+.snake-y, .snake-height var {
+    color: var(--factor);
+}
+
+.snake-count {
+    font-size: 0.9375rem;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.snake-count span {
+    display: inline-block;
+    font: 1.1rem Georgia, serif;
+    color: var(--heading);
+}
+
+#snake-graphs .snake-product {
+    color: var(--heading);
+    padding: 8px 12px;
+    border-left: 3px solid var(--link);
+    background: var(--accent-bg);
+}
+
+#snake-graphs details {
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    font-size: 0.9375rem;
+}
+
+#snake-graphs summary {
+    padding: 12px 0 2px;
+    cursor: pointer;
+    font-weight: 550;
+    color: var(--link);
+}
+
+#snake-graphs details p {
+    margin-top: 8px;
+}
+
+@media (max-width: 700px), (max-height: 780px) {
+    #snake-graphs {
+        padding: 0 16px 12px;
+        font-size: 0.9375rem;
+    }
+
+    .snake-header {
+        padding: 5px 0 2px;
+    }
+
+    #snake-graphs .snake-choices button {
+        min-height: 40px;
+    }
+
+    .snake-intro {
+        padding-top: 6px;
+    }
+
+    .snake-figures {
+        margin: 4px 0 10px;
+    }
+
+    .snake-graph {
+        --unit: clamp(74px, min(15vw, 11svh), 96px);
+        --hit: 32px;
+    }
+
+    .snake-tools {
+        padding: 7px 0;
+    }
+
+    .snake-options {
+        padding-top: 4px;
+    }
+
+    .snake-equation {
+        font-size: 1.18rem;
+        margin: 2px 0 6px;
+        gap: 7px;
+    }
+
+    .snake-terms {
+        gap: 2px 5px;
+        padding: 0 0 5px;
+    }
+
+    #snake-graphs .snake-terms button {
+        padding: 1px 5px;
+        min-width: 34px;
+        min-height: 36px;
+    }
+
+    #snake-graphs details {
+        margin-top: 8px;
+    }
+
+    #snake-graphs summary {
+        padding-top: 8px;
+    }
+}
+
+@media (max-width: 560px) {
+    #snake-graphs[open] {
+        display: grid;
+        grid-template-columns: 46% 54%;
+        padding-inline: 12px;
+    }
+
+    #snake-graphs > * {
+        grid-column: 1 / -1;
+    }
+
+    #snake-graphs .snake-intro {
+        grid-area: 3 / 2;
+        flex-direction: column;
+        align-items: start;
+        align-self: center;
+        padding: 10px 0 0 10px;
+        gap: 2px;
+    }
+
+    .snake-figures {
+        display: contents;
+    }
+
+    .snake-polygon {
+        grid-area: 3 / 1;
+        justify-self: center;
+        align-self: center;
+        margin: 8px 0;
+        width: min(100%, 20svh, 176px);
+        font-size: 22px;
+    }
+
+    .snake-graph {
+        grid-column: 1 / -1;
+        justify-self: center;
+        --unit: clamp(73px, min(24vw, 10.5svh), 94px);
+        margin: 28px 0 34px;
+    }
+
+    #snake-graphs #snake-instructions, .snake-count {
+        font-size: 0.875rem;
+    }
+
+    .snake-choices > div, .snake-nav {
+        gap: 10px;
+    }
+
+    .snake-choices, .snake-tools, #snake-graphs label, #snake-graphs #snake-clear {
+        font-size: 0.875rem;
+    }
+
+    #snake-graphs #snake-clear {
+        padding-inline: 8px;
+    }
+
+    .snake-options h3 {
+        font-size: 1.15rem;
+    }
+
+    .snake-equation {
+        font-size: 1.1rem;
+    }
+
+    .snake-dot span {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 460px) {
+    .snake-options h3 span {
+        display: none;
+    }
+
+    .snake-options h3::first-letter {
+        text-transform: uppercase;
+    }
+
+    .snake-choices > div {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 375px) {
+    .snake-choices label span {
+        display: none;
+    }
+    #snake-graphs[open] {
+        padding-inline: 9px;
+        line-height: 1.4;
+    }
+
+    .snake-choices > div, .snake-nav, #snake-graphs label {
+        gap: 6px;
+    }
+
+    .snake-choices, .snake-tools, #snake-graphs label, #snake-graphs #snake-clear {
+        font-size: 0.8125rem;
+    }
+
+    #snake-graphs .snake-header button {
+        margin-right: 0;
+    }
+
+    .snake-options h3 {
+        font-size: 1rem;
+    }
+
+    #snake-graphs .snake-tools button {
+        min-width: 32px;
+        min-height: 36px;
+    }
+
+    #snake-arc {
+        padding-inline: 2px;
+    }
+
+    .snake-equation {
+        gap: 4px;
+        font-size: 1.04rem;
+    }
+
+    .snake-terms {
+        gap: 2px 3px;
+    }
+
+    #snake-graphs .snake-terms button {
+        padding-inline: 3px;
+    }
+}
+
+@media (max-width: 345px) {
+    .snake-header {
+        padding-block: 0;
+    }
+
+    .snake-polygon {
+        margin: 3px 0;
+    }
+
+    #snake-graphs .snake-intro {
+        padding-top: 2px;
+        gap: 0;
+    }
+
+    .snake-options h3 {
+        display: none;
+    }
+
+    .snake-options {
+        justify-content: center;
+    }
+
+    #snake-graphs #snake-instructions {
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-height: 540px) and (min-width: 561px) {
+    #snake-graphs[open] {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr) 42px;
+        gap: 0 12px;
+    }
+
+    #snake-graphs > * {
+        grid-column: 1 / -1;
+    }
+
+    #snake-graphs .snake-header {
+        grid-row: 1;
+        padding: 0;
+    }
+
+    #snake-title {
+        font-size: 1.25rem;
+    }
+
+    #snake-graphs .snake-choices {
+        grid-area: 1 / 2;
+        align-self: center;
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        background: var(--page);
+        font-size: 0.875rem;
+    }
+
+    .snake-choices > div {
+        gap: 10px;
+    }
+
+    .snake-polygon {
+        width: min(48svh, 96%);
+    }
+
+    .snake-figures {
+        margin: 0 0 5px;
+    }
+
+    .snake-graph {
+        --unit: 72px;
+        margin: 27px 0;
+    }
+}
+
+@media (max-height: 540px) and (min-width: 561px) and (max-width: 610px) {
+    .snake-choices label span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snake-face {
+        transition: none;
+    }
+}
