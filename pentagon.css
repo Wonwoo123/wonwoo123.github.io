@@ -485,14 +485,6 @@ html:has(#pentagon-puzzle[open]) {
 }
 
 @media (max-width: 450px) {
-    .puzzle-heading {
-        gap: 3px;
-    }
-
-    #puzzle-title {
-        font-size: clamp(1.05rem, 4.5vw, 1.25rem);
-    }
-
     .puzzle-tools {
         gap: 2px 6px;
         padding: 6px 0 0;

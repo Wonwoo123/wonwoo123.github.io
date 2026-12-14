@@ -330,13 +330,6 @@
     if (paper) addTrigger(paper, 'Interactive example', puncture);
     shareLinks.illustration(dialog, trigger, {
         aliases: ['skein-puncture'],
-        state() {
-            return {
-                case: terms === puncture ? 'puncture' : '',
-                term: terms.indexOf(active) || null,
-                principal: coefficients.checked
-            };
-        },
         restore(params, id) {
             const next = id === 'skein-puncture' || params.get('case') === 'puncture' ? puncture : crossing;
             const term = params.get('term');

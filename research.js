@@ -1,9 +1,6 @@
 // Build filters from the rendered papers. Without JavaScript the entire list stays visible.
 const papers = [...document.querySelectorAll('.papers li[data-area]')];
 const lists = document.querySelectorAll('.papers ol');
-for (const paper of papers) {
-    if (paper.id) shareLinks.paper(paper);
-}
 const areas = ['All', 'Cluster Algebras', 'TDA', 'Network Science', 'Finance', 'Other'];
 const availableAreas = new Map();
 const filters = document.createElement('div');

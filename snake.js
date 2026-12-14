@@ -468,15 +468,6 @@ const snakeGraphs = (() => {
     if (paper) addTrigger(paper, 'Snake graphs');
     shareLinks.illustration(dialog, trigger, {
         open,
-        state() {
-            const index = matchingIndex();
-            return {
-                sides: example.vertices.length, arc: arc.value, principal: option.checked,
-                matching: index < 0 ? null : index + 1,
-                // A partial pairing, including an empty one, has no matching number.
-                edges: index < 0 ? net.edges.map(edge => Number(chosen.has(edge))).join('') : ''
-            };
-        },
         restore(params) {
             const shape = examples.findIndex(e => String(e.vertices.length) === params.get('sides'));
             option.checked = params.get('principal') === '1';
