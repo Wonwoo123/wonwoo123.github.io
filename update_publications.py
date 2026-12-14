@@ -249,7 +249,7 @@ def prepare_paper(item, index):
         raise ValueError(f"Missing publication year for {fragment}")
     return {
         "data": data, "authors": authors, "bibtex": item["bibtex"], "panel_id": f"paper_zotero_{index}",
-        "identifier": identifier, "arxiv_num": identifier if is_preprint else arxiv_num,
+        "identifier": identifier,
         "doi": doi, "area": area, "fragment": fragment, "title_link": title_link,
         "is_preprint": is_preprint, "year": year.group() if year else "",
     }
@@ -274,7 +274,7 @@ def coauthors(authors):
 def render_paper(paper, talks):
     data = paper["data"]
     paper_id = paper["panel_id"]
-    identifier, arxiv_num = paper["identifier"], paper["arxiv_num"]
+    identifier = paper["identifier"]
     area, fragment = paper["area"], paper["fragment"]
     is_preprint = paper["is_preprint"]
     title = escape(data["title"], quote=False)
@@ -316,14 +316,13 @@ def render_paper(paper, talks):
         item.append(f'        <p class="journal">{journal_info}.</p>')
 
     actions = []
-    if arxiv_num:
+    if identifier:
         actions.append('<div class="paper-files">')
-        actions.append(f'    <span>arXiv: <a href="https://arxiv.org/abs/{arxiv_num}" target="_blank" rel="noopener noreferrer">{arxiv_num}</a></span>')
-        if is_preprint:
-            actions.append(
-                f'    <a class="paper-pdf" href="https://arxiv.org/pdf/{arxiv_num}" target="_blank" '
-                f'rel="noopener noreferrer" aria-label="PDF of arXiv paper {arxiv_num}">PDF</a>'
-            )
+        actions.append(f'    <span>arXiv: <a href="https://arxiv.org/abs/{identifier}" target="_blank" rel="noopener noreferrer">{identifier}</a></span>')
+        actions.append(
+            f'    <a class="paper-pdf" href="https://arxiv.org/pdf/{identifier}" target="_blank" '
+            f'rel="noopener noreferrer" aria-label="PDF of arXiv paper {identifier}">PDF</a>'
+        )
         actions.append('</div>')
     if abstract:
         actions.append(f'<a href="javascript:toggleAbstract(\'{paper_id}\')" aria-controls="{paper_id}" aria-expanded="false">Abstract</a>')
