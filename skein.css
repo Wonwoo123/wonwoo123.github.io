@@ -9,7 +9,7 @@
     --spoke: #6bdfbd;
 }
 
-:is(.skein-trigger, .snake-trigger) {
+:is(.skein-trigger, .snake-trigger, .rank-trigger) {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -29,16 +29,16 @@
     stroke-width: 20;
 }
 
-.research-overview :is(.skein-trigger, .snake-trigger) {
+.research-overview :is(.skein-trigger, .snake-trigger, .rank-trigger) {
     min-height: 28px;
 }
 
-.research-overview :is(.skein-trigger, .snake-trigger):hover {
+.research-overview :is(.skein-trigger, .snake-trigger, .rank-trigger):hover {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.paper-actions :is(.skein-trigger, .snake-trigger) {
+.paper-actions :is(.skein-trigger, .snake-trigger, .rank-trigger) {
     border: 1px solid var(--rule);
     border-radius: 5px;
     padding: 0 10px;
@@ -47,7 +47,7 @@
     color: var(--secondary-link);
 }
 
-.paper-actions :is(.skein-trigger, .snake-trigger):hover {
+.paper-actions :is(.skein-trigger, .snake-trigger, .rank-trigger):hover {
     background: var(--accent-bg);
 }
 
@@ -394,7 +394,7 @@ html:has(#skein-demo[open]) {
 }
 
 @media (max-width: 540px) {
-    .research-overview :is(.skein-trigger, .snake-trigger) {
+    .research-overview :is(.skein-trigger, .snake-trigger, .rank-trigger) {
         min-height: 36px;
     }
 

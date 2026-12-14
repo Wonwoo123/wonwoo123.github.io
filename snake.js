@@ -1,4 +1,4 @@
-(() => {
+const snakeGraphs = (() => {
     const overview = document.querySelector('.illustration-links');
     const dialog = document.createElement('dialog');
     if (!overview || typeof dialog.showModal !== 'function') return;
@@ -393,9 +393,7 @@
         }
     }
 
-    function selectShape(index) {
-        shapes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-        example = examples[index];
+    function availableArcs(example) {
         const arcs = [];
         for (const a of example.vertices) {
             for (const b of example.vertices) {
@@ -404,8 +402,13 @@
                 if (count) arcs.push({ name: a + b, count });
             }
         }
-        arcs.sort((a, b) => b.count - a.count);
-        arc.replaceChildren(...arcs.map(({ name }) => new Option(name, name)));
+        return arcs.sort((a, b) => b.count - a.count).map(a => a.name);
+    }
+
+    function selectShape(index) {
+        shapes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        example = examples[index];
+        arc.replaceChildren(...availableArcs(example).map(name => new Option(name, name)));
         selectArc();
     }
 
@@ -461,4 +464,13 @@
             history.replaceState(history.state, '', location.pathname + location.search);
         }, { once: true });
     }
+
+    // Share the same graph and matching order with the rank polynomial view.
+    return {
+        examples, availableArcs, graphFor, findMatchings,
+        selection: () => ({
+            example, arc: arc.value,
+            index: matchings.findIndex(m => m.chosen.every(edge => chosen.has(edge)))
+        })
+    };
 })();
