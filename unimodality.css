@@ -111,11 +111,22 @@ html:has(#unimodality-demo[open]) { overflow: hidden; }
     color: var(--link);
 }
 
+.rank-overview {
+    display: grid;
+    grid-template-columns: 29% 71%;
+}
+
+.notched .rank-overview { display: block; }
+
 .rank-context {
+    grid-column: 1 / -1;
     margin: 12px 0 18px;
     justify-content: flex-start;
     gap: 16px;
 }
+
+#rank-hint strong { color: var(--seam); }
+#rank-hint b { color: var(--link); font-weight: 600; }
 
 #rank-example {
     background: var(--page);
@@ -136,7 +147,8 @@ html:has(#unimodality-demo[open]) { overflow: hidden; }
     text-align: center;
 }
 
-.rank-figures section {
+.rank-figures section,
+.rank-source:where(:not([hidden])) {
     display: grid;
     grid-template-rows: auto 1fr;
     place-items: center;
@@ -144,6 +156,20 @@ html:has(#unimodality-demo[open]) { overflow: hidden; }
 }
 
 .rank-figures section + section { border-left: 1px solid var(--line); }
+.rank-source { border-right: 1px solid var(--line); }
+
+.rank-source .snake-polygon {
+    --arc: var(--seam);
+    grid-area: auto;
+    width: min(94%, clamp(124px, 18svh, 172px));
+    margin: 4px 0;
+    font-size: 24px;
+}
+
+.rank-source .arc-end {
+    fill: var(--seam);
+    font-weight: bold;
+}
 
 /* Position buttons at the vertices of a Hasse diagram, with larger elements above. */
 .rank-poset {
@@ -445,6 +471,25 @@ html:has(#unimodality-demo[open]) { overflow: hidden; }
     #unimodality-demo { font-size: 0.875rem; padding-inline: 12px; }
     #unimodality-demo h3 { font-size: 1.06rem; }
     .rank-figures { grid-template-columns: 53% 47%; }
+    .rank-overview { grid-template-columns: 44% 56%; }
+    .rank-overview .rank-figures { grid-column: 1 / -1; }
+    .rank-source {
+        grid-area: 1 / 1;
+        grid-template-rows: 1fr;
+        border-right: 0;
+    }
+    .rank-source h3 { display: none; }
+    .rank-source .snake-polygon {
+        width: min(96%, clamp(110px, 17svh, 156px));
+        margin: 6px 0 10px;
+        font-size: 26px;
+    }
+    .rank-overview .rank-context {
+        grid-column: 2;
+        align-self: center;
+        padding-left: 8px;
+    }
+    .notched .rank-context { padding-left: 0; }
     .rank-context { flex-wrap: wrap; gap: 6px; }
     #rank-example { min-height: 34px; }
     #rank-hint { flex: 1 1 215px; }
@@ -507,7 +552,7 @@ html:has(#unimodality-demo[open]) { overflow: hidden; }
 
 @media (max-height: 650px) and (max-width: 430px) {
     #rank-hint { flex-basis: 110px; font-size: 0.8125rem; }
-    #rank-hint span, .rank-options h3 { display: none; }
+    .rank-options h3 { display: none; }
     .rank-options { justify-content: center; padding-top: 0; }
     .rank-poset { margin-block: 27px 21px; }
     #unimodality-demo .rank-legend { margin-top: 2px; font-size: 0.75rem; }

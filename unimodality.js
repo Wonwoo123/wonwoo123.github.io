@@ -17,19 +17,25 @@
             <button type="button">Singly notched</button>
             <button type="button">Doubly notched</button>
         </div>
-        <div class="rank-context">
-            <select id="rank-example" aria-label="Polygon and arc"></select>
-            <p id="rank-hint">Select lower neighbors first.<span> Remove vertices from the top down.</span></p>
-        </div>
-        <div class="rank-figures">
-            <section>
-                <h3>Order ideal</h3>
-                <div class="rank-poset" role="group" aria-label="Toggle vertices of the order ideal"></div>
+        <div class="rank-overview">
+            <div class="rank-context">
+                <select id="rank-example" aria-label="Polygon and arc"></select>
+                <p id="rank-hint" aria-live="polite"></p>
+            </div>
+            <section class="rank-source">
+                <h3>Triangulation</h3>
+                <svg class="snake-polygon" viewBox="-136 -136 272 272" role="img"></svg>
             </section>
-            <section>
-                <h3 id="rank-matching"></h3>
-                <svg class="rank-graph" role="img"></svg>
-            </section>
+            <div class="rank-figures">
+                <section>
+                    <h3>Order ideal</h3>
+                    <div class="rank-poset" role="group" aria-label="Toggle vertices of the order ideal"></div>
+                </section>
+                <section>
+                    <h3 id="rank-matching"></h3>
+                    <svg class="rank-graph" role="img"></svg>
+                </section>
+            </div>
         </div>
         <p class="rank-legend" aria-live="polite"></p>
         <div class="rank-tools">
@@ -50,7 +56,8 @@
         <p class="rank-caption"></p>
         <details>
             <summary>Why is this unimodal?</summary>
-            <p>Each vertex represents a tile. The blue vertices form an order ideal, so they include everything below them along the connecting lines. The shaded tiles show that ideal in the matching.</p>
+            <p class="rank-plain">Each crossing of the orange arc with a blue diagonal gives one vertex in the fence and one tile in the snake graph. Both carry the name of the crossed diagonal.</p>
+            <p>Select lower neighbors first and remove vertices from the top down. The blue vertices form an order ideal, so they include everything below them along the connecting lines. The shaded tiles show that ideal in the matching.</p>
             <p class="rank-cut" hidden>Each dashed line in the fence adds an order relation at a notch. The loop graph is shown cut open. For a good matching, at least one edge in each pair joined by a dashed curve must be blue. See <a href="https://arxiv.org/pdf/2006.13218#page=10" target="_blank" rel="noopener noreferrer">Wilson, §3.2</a>.</p>
             <p>Set the initial cluster variables to 1. Each selected vertex contributes a factor <var>y<sub>i</sub></var>. Setting every <var>y<sub>i</sub></var> to <var>q</var> gives <var>q</var><sup>k</sup> for an ideal of size <var>k</var>. Its coefficient <var>r</var><sub>k</sub> counts those ideals.</p>
             <p class="rank-sum" hidden></p>
@@ -65,6 +72,7 @@
     const get = selector => dialog.querySelector(selector);
     const cases = [...dialog.querySelectorAll('.rank-cases button')];
     const select = get('#rank-example');
+    const polygon = get('.rank-source .snake-polygon');
     const poset = get('.rank-poset');
     const graph = get('.rank-graph');
     const equation = get('.rank-equation');
@@ -104,7 +112,7 @@
         const labels = net.tiles.map(tile => tile.name);
         const cells = net.tiles.map(t => [t.x, t.y]);
         const key = ({ a, b }) => (a.x + b.x) + ',' + (a.y + b.y);
-        return { labels, covers, points, cells, masks, cuts: [],
+        return { labels, covers, points, cells, masks, tiles: net.tiles, cuts: [],
             matching: mask => new Set(matchings[masks.indexOf(mask)].chosen.map(key)) };
     }
 
@@ -156,6 +164,22 @@
     const monomial = mask => members(fence.labels, mask)
         .map(name => `<var>y<sub>${name}</sub></var>`).join(' ') || '1';
 
+    function drawContext() {
+        const notches = fence.cuts.length;
+        const hint = get('#rank-hint');
+        select.hidden = get('.rank-source').hidden = get('.rank-plain').hidden = !!notches;
+        get('.rank-cut').hidden = !notches;
+        if (notches) {
+            hint.textContent = notches === 1
+                ? 'τ labels crossed arcs. σ labels the spokes at the puncture.'
+                : 'τ labels crossed arcs. σ and η label the spokes at the two punctures.';
+            return;
+        }
+        const { example, arc } = examples[select.value];
+        const crossed = snakeGraphs.drawPolygon(polygon, example, arc, fence.tiles);
+        hint.innerHTML = `Arc <strong>${arc}</strong> joins vertices ${arc[0]} and ${arc[1]}. It crosses <b>${crossed}</b>.`;
+    }
+
     function drawPoset() {
         const { points, labels, covers } = fence;
         const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
@@ -173,6 +197,15 @@
             button.style.left = x + '%';
             button.style.top = y + '%';
             button.textContent = labels[i];
+            if (!fence.cuts.length) {
+                const diagonal = polygon.querySelectorAll('.crossed')[i];
+                const highlight = () => diagonal.classList.add('highlight');
+                const unhighlight = () => diagonal.classList.remove('highlight');
+                button.addEventListener('pointerenter', highlight);
+                button.addEventListener('pointerleave', unhighlight);
+                button.addEventListener('focus', highlight);
+                button.addEventListener('blur', unhighlight);
+            }
             button.addEventListener('click', () => {
                 const next = current ^ (1 << i);
                 if (valid(next, covers)) return showIdeal(next);
@@ -323,14 +356,13 @@
 
     function chooseFence(kind, index = -1) {
         cases.forEach((button, i) => button.setAttribute('aria-pressed', String(i === kind)));
-        select.hidden = !!kind;
-        get('.rank-cut').hidden = !kind;
         get('details').open = false;
         dialog.classList.toggle('notched', !!kind);
         fence = kind ? loopFence(kind === 2) : plainFence(examples[select.value]);
         ranks = Array.from({ length: fence.labels.length + 1 }, () => []);
         for (const mask of fence.masks) ranks[rankOf(mask)].push(mask);
         fence.masks = ranks.flat();
+        drawContext();
         drawPoset();
         const peakIdeal = drawRanks();
         showIdeal(fence.masks[index] ?? peakIdeal);
