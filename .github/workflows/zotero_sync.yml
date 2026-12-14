@@ -2,41 +2,53 @@ name: Sync Zotero Publications
 
 on:
   schedule:
-    - cron: '0 0 * * 0' # Runs automatically every Sunday at midnight
-  workflow_dispatch: # Allows you to manually click a button to sync anytime!
+    - cron: '0 0 * * 0' # Sunday at midnight UTC
+  workflow_dispatch:
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+permissions:
+  contents: write
+
+concurrency:
+  group: zotero-sync
+  cancel-in-progress: false
 
 jobs:
-  build:
+  sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
       - name: Install dependencies
-        run: pip install requests
+        run: python -m pip install requests
 
-      - name: Reset HTML Template
-        run: python nuke_bloat.py
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -p test_publications.py
 
-      - name: Fetch and Inject Zotero Data
+      - name: Update research from Zotero
         env:
           ZOTERO_USER_ID: ${{ secrets.ZOTERO_USER_ID }}
           ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
           ZOTERO_COLLECTION_ID: ${{ secrets.ZOTERO_COLLECTION_ID }}
         run: python update_publications.py
 
-      - name: Commit and Push changes
+      - name: Validate metadata, internal links and changes
         run: |
-          git config --global user.name "GitHub Actions Bot"
-          git config --global user.email "actions@github.com"
-          git add research.html
-          git diff-index --quiet HEAD || git commit -m "Automated Zotero Publication Sync"
-          git push origin main
+          python -m unittest discover -s tests -p test_metadata.py
+          python scripts/check_links.py
+          git diff --check -- research.html
+
+      - name: Commit only an updated research page
+        run: |
+          if git diff --quiet -- research.html; then
+            echo "No publication changes."
+            exit 0
+          fi
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git commit -m "Automated Zotero Publication Sync" -- research.html
+          git push origin HEAD:main

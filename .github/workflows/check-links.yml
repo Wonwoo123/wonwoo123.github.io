@@ -1,0 +1,34 @@
+name: Check site links
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * 2' # Tuesdays at 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Install the Zotero script dependency
+        run: python -m pip install requests
+      - name: Test the link checker, metadata and Zotero sync
+        run: python -m unittest discover -s tests
+      - name: Check local links and assets
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: python scripts/check_links.py
+      - name: Check local and external links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python scripts/check_links.py --external
