@@ -41,7 +41,7 @@ def article(paper, dates):
         result["identifier"] = "doi:" + paper["doi"]
     if paper["title_link"]:
         result["sameAs"] = paper["title_link"]
-    if preprint and identifier:
+    if identifier:
         result["encoding"] = {
             "@type": "MediaObject",
             "encodingFormat": "application/pdf",

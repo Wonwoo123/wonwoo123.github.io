@@ -98,6 +98,22 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('"creativeWorkStatus": "Published"', page)
         self.assertIn('"datePublished": "2026"', page)
         self.assertIn('href="https://doi.org/10.1234/example"', page)
+        self.assertIn('href="https://arxiv.org/abs/2405.13302"', page)
+        self.assertIn('href="https://arxiv.org/pdf/2405.13302"', page)
+
+    def test_journal_doi_supplies_arxiv_links_without_extra_field(self):
+        journal = dict(PAPER, data=dict(
+            PAPER["data"], itemType="journalArticle", publicationTitle="European Journal of Combinatorics",
+            DOI="10.1016/j.ejc.2026.104392",
+        ))
+        talks = '<section id="unimodality"><time>Jul 2026</time><time>Jun 2026</time><time>Mar 2025</time></section>'
+        page = sync.build_page(TEMPLATE, [journal], talks)
+        self.assertIn('href="https://doi.org/10.1016/j.ejc.2026.104392"', page)
+        self.assertIn('href="https://arxiv.org/abs/2508.04396"', page)
+        self.assertIn('href="https://arxiv.org/pdf/2508.04396"', page)
+        self.assertIn('"contentUrl": "https://arxiv.org/pdf/2508.04396"', page)
+        self.assertIn('href="talks.html#unimodality">3 presentations</a>', page)
+        self.assertEqual(sync.build_page(page, [journal], talks), page)
 
     def test_incomplete_feed_or_damaged_markers_stop_refresh(self):
         unknown = dict(PAPER, data=dict(PAPER["data"], DOI="10.48550/arXiv.2612.99999"))
