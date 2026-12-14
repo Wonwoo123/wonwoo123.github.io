@@ -12,6 +12,7 @@ clean_html = """<!DOCTYPE html>
     <link href="./skein.css" rel="stylesheet">
     <link href="./snake.css" rel="stylesheet">
     <link href="./unimodality.css" rel="stylesheet">
+    <script defer src="./share-links.js"></script>
     <script defer src="./research.js"></script>
     <script defer src="./skein.js"></script>
     <script defer src="./snake.js"></script>

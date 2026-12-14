@@ -87,7 +87,8 @@
     const examples = snakeGraphs.examples.flatMap((example, i) =>
         snakeGraphs.availableArcs(example).map(arc => ({ example, arc, name: polygons[i] + ' · ' + arc })));
     select.replaceChildren(...examples.map(({ name }, i) => new Option(name, i)));
-    select.value = examples.findIndex(item => item.name === 'Hexagon · BE');
+    const defaultExample = examples.findIndex(item => item.name === 'Hexagon · BE');
+    select.value = defaultExample;
 
     // Each bit records one selected vertex. A cover [lo, hi] requires lo
     // whenever hi is selected. Equal labels in different examples stay local.
@@ -380,7 +381,9 @@
         const group = ranks[rankOf(current)];
         showIdeal(group[(group.indexOf(current) + (i ? 1 : -1) + group.length) % group.length]);
     }));
-    get('details').addEventListener('toggle', clearComparison);
+    get('details').addEventListener('toggle', event => {
+        if (!event.currentTarget.open) clearComparison();
+    });
 
     function open(linked = false) {
         if (linked) {
@@ -420,11 +423,28 @@
     link.addEventListener('click', () => open(true));
     document.querySelector('.snake-count').after(link);
 
-    if (location.hash === '#' + dialog.id) {
-        trigger.focus({ preventScroll: true });
-        open();
-        dialog.addEventListener('close', () => {
-            history.replaceState(history.state, '', location.pathname + location.search);
-        }, { once: true });
-    }
+    shareLinks.illustration(dialog, trigger, {
+        state() {
+            const { example, arc } = examples[select.value];
+            const comparison = [...pairs.children].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+            return {
+                ...(fence.cuts.length ? { notches: fence.cuts.length } : { sides: example.vertices.length, arc }),
+                matching: fence.masks.indexOf(current) + 1,
+                principal: principal.checked,
+                comparison: comparison < 0 ? null : comparison + 1
+            };
+        },
+        restore(params) {
+            const index = examples.findIndex(({ example, arc }) =>
+                String(example.vertices.length) === params.get('sides') && arc === params.get('arc'));
+            select.value = index < 0 ? defaultExample : index;
+            principal.checked = params.get('principal') === '1';
+            const notches = params.get('notches');
+            const kind = notches === '2' ? 2 : notches === '1' ? 1 : 0;
+            chooseFence(kind, Number(params.get('matching')) - 1);
+            if (params.get('details') === '1') {
+                pairs.children[Number(params.get('comparison')) - 1]?.click();
+            }
+        }
+    });
 })();

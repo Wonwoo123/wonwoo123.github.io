@@ -717,7 +717,7 @@ html:has(#snake-graphs[open]) {
 @media (max-height: 540px) and (min-width: 561px) {
     #snake-graphs[open] {
         display: grid;
-        grid-template-columns: 9rem minmax(0, 1fr) 42px;
+        grid-template-columns: 8rem minmax(0, 1fr) 82px;
         gap: 0 12px;
     }
 
@@ -762,7 +762,7 @@ html:has(#snake-graphs[open]) {
     }
 }
 
-@media (max-height: 540px) and (min-width: 561px) and (max-width: 610px) {
+@media (max-height: 540px) and (min-width: 561px) and (max-width: 650px) {
     .snake-choices label span {
         display: none;
     }

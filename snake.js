@@ -325,9 +325,13 @@ const snakeGraphs = (() => {
             Its term is ${factors.join(' · ')}${extra}.`;
     }
 
+    function matchingIndex() {
+        return matchings.findIndex(m => m.chosen.every(edge => chosen.has(edge)));
+    }
+
     function updateMatching() {
         stopReplay();
-        const current = matchings.find(m => m.chosen.every(e => chosen.has(e)));
+        const current = matchings[matchingIndex()];
         const covered = new Set();
         for (const edge of net.edges) {
             edge.control.setAttribute('aria-pressed', String(chosen.has(edge)));
@@ -408,10 +412,12 @@ const snakeGraphs = (() => {
         return arcs.sort((a, b) => b.count - a.count).map(a => a.name);
     }
 
-    function selectShape(index) {
+    function selectShape(index, selectedArc) {
         shapes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
         example = examples[index];
-        arc.replaceChildren(...availableArcs(example).map(name => new Option(name, name)));
+        const arcs = availableArcs(example);
+        arc.replaceChildren(...arcs.map(name => new Option(name, name)));
+        if (arcs.includes(selectedArc)) arc.value = selectedArc;
         selectArc();
     }
 
@@ -430,7 +436,7 @@ const snakeGraphs = (() => {
     });
     dialog.querySelectorAll('.snake-nav button').forEach((button, i) => {
         button.addEventListener('click', () => {
-            const index = matchings.findIndex(m => m.control.getAttribute('aria-pressed') === 'true');
+            const index = matchingIndex();
             const total = matchings.length;
             showMatching(index < 0 ? (i ? 0 : total - 1) : (index + (i ? 1 : -1) + total) % total);
         });
@@ -460,20 +466,36 @@ const snakeGraphs = (() => {
     const trigger = addTrigger(overview, 'Explore snake graphs');
     const paper = document.querySelector('#punctured-orbifolds .paper-actions');
     if (paper) addTrigger(paper, 'Snake graphs');
-    if (location.hash === '#' + dialog.id) {
-        trigger.focus({ preventScroll: true });
-        open();
-        dialog.addEventListener('close', () => {
-            history.replaceState(history.state, '', location.pathname + location.search);
-        }, { once: true });
-    }
+    shareLinks.illustration(dialog, trigger, {
+        open,
+        state() {
+            const index = matchingIndex();
+            return {
+                sides: example.vertices.length, arc: arc.value, principal: option.checked,
+                matching: index < 0 ? null : index + 1,
+                // A partial pairing, including an empty one, has no matching number.
+                edges: index < 0 ? net.edges.map(edge => Number(chosen.has(edge))).join('') : ''
+            };
+        },
+        restore(params) {
+            const shape = examples.findIndex(e => String(e.vertices.length) === params.get('sides'));
+            option.checked = params.get('principal') === '1';
+            selectShape(Math.max(0, shape), params.get('arc'));
+            const index = Number(params.get('matching')) - 1;
+            if (matchings[index]) return showMatching(index);
+            const bits = params.get('edges');
+            if (bits?.length !== net.edges.length || /[^01]/.test(bits)) return;
+            const edges = net.edges.filter((_, i) => bits[i] === '1');
+            const endpoints = new Set(edges.flatMap(edge => [edge.a, edge.b]));
+            if (endpoints.size !== 2 * edges.length) return;
+            chosen = new Set(edges);
+            updateMatching();
+        }
+    });
 
     // Share the same graph and matching order with the rank polynomial view.
     return {
         examples, availableArcs, graphFor, findMatchings, drawPolygon,
-        selection: () => ({
-            example, arc: arc.value,
-            index: matchings.findIndex(m => m.chosen.every(edge => chosen.has(edge)))
-        })
+        selection: () => ({ example, arc: arc.value, index: matchingIndex() })
     };
 })();

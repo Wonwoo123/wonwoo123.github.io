@@ -238,11 +238,12 @@
     }
 
     let drag;
-    function showCase(next) {
-        if (terms === next) return;
+    function showCase(next, initial) {
+        if (terms === next && !initial) return;
         terms = next;
         drag = null;
-        position = 0;
+        const selected = initial || terms[0];
+        position = selected.position;
         const tagged = terms === puncture;
         cases[0].setAttribute('aria-pressed', String(!tagged));
         cases[1].setAttribute('aria-pressed', String(tagged));
@@ -260,14 +261,14 @@
         details.open = false;
         details.innerHTML = tagged ? punctureNote : crossingNote;
         setCoefficients();
-        select(terms[0]);
+        select(selected);
     }
 
     cases[0].addEventListener('click', () => showCase(crossing));
     cases[1].addEventListener('click', () => showCase(puncture));
     coefficients.addEventListener('change', () => {
         setCoefficients();
-        highlight(drag?.preview || active);
+        highlight(drag?.id != null && drag.preview ? drag.preview : active);
     });
     board.addEventListener('pointerdown', event => {
         if (!event.isPrimary || event.button !== 0) return;
@@ -305,12 +306,9 @@
         cancelAnimationFrame(frame);
         draw(active.position);
         highlight(active);
-        if (location.hash === '#skein-demo' || location.hash === '#skein-puncture') {
-            history.replaceState(history.state, '', location.pathname + location.search);
-        }
     });
 
-    showCase(location.hash === '#skein-puncture' ? puncture : crossing);
+    showCase(crossing);
     document.body.append(dialog);
     function addTrigger(parent, label, example) {
         const button = document.createElement('button');
@@ -330,8 +328,20 @@
     const trigger = addTrigger(overview, 'Explore a skein relation', crossing);
     const paper = document.querySelector('#punctured-surfaces .paper-actions');
     if (paper) addTrigger(paper, 'Interactive example', puncture);
-    if (location.hash === '#skein-demo' || location.hash === '#skein-puncture') {
-        trigger.focus({ preventScroll: true });
-        dialog.showModal();
-    }
+    shareLinks.illustration(dialog, trigger, {
+        aliases: ['skein-puncture'],
+        state() {
+            return {
+                case: terms === puncture ? 'puncture' : '',
+                term: terms.indexOf(active) || null,
+                principal: coefficients.checked
+            };
+        },
+        restore(params, id) {
+            const next = id === 'skein-puncture' || params.get('case') === 'puncture' ? puncture : crossing;
+            const term = params.get('term');
+            coefficients.checked = params.get('principal') === '1';
+            showCase(next, next.find((_, i) => String(i) === term) || next[0]);
+        }
+    });
 })();
