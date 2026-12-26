@@ -20,7 +20,8 @@
     border-radius: 50%;
 }
 
-.puzzle-trigger:disabled .puzzle-expand {
+.puzzle-trigger:disabled .puzzle-expand,
+.puzzle-trigger:disabled + .puzzle-hint {
     display: none;
 }
 

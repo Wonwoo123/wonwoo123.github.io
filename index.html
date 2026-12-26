@@ -86,7 +86,7 @@
     </div>
 
     <header class="identity">
-        <button type="button" class="puzzle-trigger" aria-label="Open the pentagon puzzle"
+        <button type="button" class="puzzle-trigger" id="puzzle-trigger"
                 aria-haspopup="dialog" aria-controls="pentagon-puzzle" disabled>
             <svg class="triangulation" viewBox="-110 -110 220 220" aria-hidden="true">
                 <!-- Geodesic arcs in the Poincaré disk, repeated in three sectors. -->
@@ -118,6 +118,7 @@
                 <path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/>
             </svg>
         </button>
+        <label class="puzzle-hint" for="puzzle-trigger">Try the pentagon puzzle</label>
         <h1>Wonwoo Kang <span lang="ko">강원우</span></h1>
         <p class="role">
             Postdoctoral researcher in mathematics

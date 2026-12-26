@@ -319,11 +319,27 @@ a:hover {
 .puzzle-trigger {
     display: block;
     width: 210px;
-    margin: 0 auto 15px;
+    margin: 0 auto;
     background: none;
     padding: 0;
     border: 0;
     border-radius: 50%;
+}
+
+.puzzle-hint {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 15px;
+    color: var(--secondary-link);
+    font-size: 0.875rem;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+.puzzle-hint:hover, .puzzle-trigger:is(:hover, :focus-visible) + .puzzle-hint {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .triangulation {
@@ -603,9 +619,15 @@ a:hover {
     }
 
     .puzzle-trigger {
-        grid-area: 3 / 1;
+        grid-area: 3 / 1 / 5 / 2;
         width: 100%;
         margin: 0;
+    }
+
+    .puzzle-hint {
+        grid-area: 4 / 2 / 5 / -1;
+        align-self: start;
+        margin: 2px 0 0 18px;
     }
 
     .triangulation {
@@ -618,6 +640,7 @@ a:hover {
 
     .role {
         grid-area: 3 / 2 / 4 / -1;
+        align-self: end;
         margin: 0 0 0 18px;
         text-align: left;
         font-size: 1.075rem;
