@@ -54,7 +54,7 @@ for (const area of areas) {
 }
 
 if (filters.childElementCount > 2) {
-    document.querySelector('.research-overview').after(filters);
+    document.getElementById('papers').append(filters);
     selectAreaFromURL();
     window.addEventListener('popstate', selectAreaFromURL);
 }

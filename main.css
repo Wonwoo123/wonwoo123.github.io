@@ -685,6 +685,10 @@ a:hover {
     text-wrap: pretty;
 }
 
+#papers {
+    scroll-margin-top: 16px;
+}
+
 .area-filters {
     display: flex;
     flex-wrap: wrap;
