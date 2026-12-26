@@ -215,7 +215,6 @@
     });
     render();
     trigger.disabled = false;
-    trigger.title = 'Open the pentagon puzzle';
     trigger.addEventListener('click', () => puzzle.showModal());
     shareLinks.illustration(puzzle, trigger, {
         restore(params) {
