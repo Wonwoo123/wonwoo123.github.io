@@ -118,6 +118,8 @@ def check(root, external=False):
             key = unquote(target.path).lstrip("/")
             if not key or key.endswith("/"):
                 key += "index.html"
+            elif key + ".html" in pages:
+                key += ".html"
             path = (root / key).resolve()
             fragment = unquote(target.fragment).split("?", 1)[0]
             if not href or not path.is_relative_to(root) or not path.is_file():

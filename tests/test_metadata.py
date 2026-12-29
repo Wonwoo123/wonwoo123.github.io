@@ -48,7 +48,8 @@ class SiteMetadata(unittest.TestCase):
         for url in urls:
             with self.subTest(url=url):
                 self.assertTrue(url.startswith(SITE))
-                path = ROOT / (url.removeprefix(SITE) or "index.html")
+                slug = url.removeprefix(SITE) or "index"
+                path = ROOT / (slug + ".html")
                 head = Head(path.read_text(encoding="utf-8"))
                 self.assertEqual(head.canonicals, [url])
                 self.assertEqual([obj["url"] for obj in head.structured], [url])
@@ -80,7 +81,8 @@ class SiteMetadata(unittest.TestCase):
             article = entry["item"]
             self.assertEqual(entry["position"], i)
             self.assertEqual(article["@type"], "ScholarlyArticle")
-            self.assertEqual(article["@id"], SITE + "research.html#" + fragment)
+            self.assertEqual(article["@id"], SITE + "research#" + fragment)
+            self.assertEqual(article["url"], article["@id"])
             year = re.search(r'class="paper-year">(\d{4})<', row)[1]
             self.assertEqual(article["datePublished"][:4], year)
             title = re.search(r"<h3>(.*?)</h3>", row, re.S)[1]

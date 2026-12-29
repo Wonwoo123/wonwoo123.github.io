@@ -123,6 +123,16 @@ a:hover {
     margin-right: auto;
 }
 
+.site-header h1 a {
+    display: block;
+    color: inherit;
+}
+
+.site-header h1 a:hover {
+    color: var(--link);
+    text-decoration: none;
+}
+
 #nav {
     align-self: stretch;
     display: flex;
