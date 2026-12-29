@@ -6,7 +6,7 @@ from textwrap import indent
 
 
 SITE = "https://wonwoo123.github.io/"
-RESEARCH = SITE + "research.html"
+RESEARCH = SITE + "research"
 
 
 def author(name):

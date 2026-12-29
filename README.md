@@ -1,6 +1,6 @@
 # Wonwoo Kang’s website
 
-The [site](https://wonwoo123.github.io/) is static. Run `python3 -m http.server 8341 --bind 127.0.0.1` from the repository root and open [the local preview](http://127.0.0.1:8341/).
+The [site](https://wonwoo123.github.io/) is static. Run `python3 scripts/preview.py` from the repository root and open [the local preview](http://127.0.0.1:8341/). Like GitHub Pages, the preview serves the same file at both `/research` and `/research.html`. Use the shorter form for internal page links.
 
 ## Checks
 

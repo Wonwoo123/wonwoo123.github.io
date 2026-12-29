@@ -14,9 +14,10 @@ class LinkChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "index.html").write_text("""
-                <a href="research.html?area=tda#paper">Paper</a>
-                <a href="research.html#case?arc=BE">Demo</a>
+                <a href="/research?area=tda#paper">Paper</a>
+                <a href="/research#case?arc=BE">Demo</a>
                 <a href="research.html#alias">Alias</a>
+                <a href="/">Home</a>
                 <a href="javascript:toggleAbstract('paper')">Abstract</a>
                 <a href="mailto:test@example.org">Email</a>
                 <meta property="og:image" content="https://wonwoo123.github.io/card.png">
@@ -31,9 +32,10 @@ class LinkChecks(unittest.TestCase):
 
             (root / "card.png").unlink()
             (root / "sitemap.xml").write_text("<urlset><url><loc>/missing.html</loc></url></urlset>")
-            (root / "talks.html").write_text('<a href="research.html#bad">x</a>\n<a href="missing.pdf">y</a>')
+            (root / "talks.html").write_text('<a href="/research#bad">x</a>\n<a href="missing.pdf">y</a>')
             with redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(check_links.check(root), 4)
+            self.assertIn("Unknown anchor '/research#bad'", output.getvalue())
             self.assertIn("talks.html,line=2", output.getvalue())
             self.assertIn("sitemap.xml,line=1", output.getvalue())
 

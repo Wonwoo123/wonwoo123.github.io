@@ -66,6 +66,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIsNotNone(script)
         article = json.loads(script[1])["mainEntity"]["itemListElement"][0]["item"]
         self.assertEqual(article["@type"], "ScholarlyArticle")
+        self.assertEqual(article["url"], "https://wonwoo123.github.io/research#transport-free-bounds")
         self.assertEqual(article["datePublished"], "2024-05-22")
         self.assertEqual(article["identifier"], "doi:" + PAPER["data"]["DOI"])
         self.assertEqual(article["name"], PAPER["data"]["title"])
@@ -112,7 +113,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('href="https://arxiv.org/abs/2508.04396"', page)
         self.assertIn('href="https://arxiv.org/pdf/2508.04396"', page)
         self.assertIn('"contentUrl": "https://arxiv.org/pdf/2508.04396"', page)
-        self.assertIn('href="talks.html#unimodality">3 presentations</a>', page)
+        self.assertIn('href="/talks#unimodality">3 presentations</a>', page)
         self.assertEqual(sync.build_page(page, [journal], talks), page)
 
     def test_incomplete_feed_or_damaged_markers_stop_refresh(self):

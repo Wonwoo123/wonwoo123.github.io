@@ -344,7 +344,7 @@ def render_paper(paper, talks):
         count = talk["count"]
         heading = "Related talk" if count == 1 else "Related talks"
         label = "presentation" if count == 1 else "presentations"
-        links = [f'<a href="talks.html#{fragment}">{count} {label}</a>']
+        links = [f'<a href="/talks#{fragment}">{count} {label}</a>']
         links.extend(
             f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
             for name, url in talk["links"]
